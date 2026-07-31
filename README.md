@@ -3,10 +3,7 @@
 > "찍는 순간, 이미 안전하다." — 은행 앱으로 QR 결제를 시도하는 즉시 백그라운드에서 AI가
 > 큐싱(가짜 QR)·피싱 여부를 판별하는 Zero-Friction 금융 보안 에이전트 프로토타입.
 
-전체 설계 배경과 근거는 [`.claude/plans/proud-nibbling-kurzweil.md`](../../.claude/plans/proud-nibbling-kurzweil.md)를,
-실측 성능은 [`artifacts/report.md`](artifacts/report.md)를 참고한다.
-
-## 빠른 시작 (다른 서버에 배포)
+## 빠른 시작 (개인 서버에 배포)
 
 학습된 `artifacts/`가 이미 저장소에 포함되어 있으므로, GPU도 재학습도 필요 없다. Docker만 있으면 된다.
 
@@ -90,7 +87,7 @@ result = lens.check(url, lat=lat, lng=lng)
 # result["ui"] 에 화면에 그대로 쓸 문구·액션이 포함되어 있어 표시 로직을 중복 구현하지 않는다.
 ```
 
-## 알려진 한계 (정직하게 기록)
+## 한계
 
 - **정상 도메인의 실제 등록/재확인 날짜를 모른다.** Tranco 상위 도메인에 관측 기간 균등분산
   타임스탬프를 근사로 부여했다 — 진짜 등록일이 아니다. 그 결과 시간분할 테스트셋은 정상보다
@@ -101,4 +98,4 @@ result = lens.check(url, lat=lat, lng=lng)
   하드코딩한 근사치다 (`train.py::registrable_domain`).
 - Tier2(WHOIS/DNS 심층검증)는 실제 WHOIS API 대신 DNS 해석 가능 여부를 대리 신호로 쓴다 —
   구조(비동기·WARN에서만 호출)를 증명하기 위한 프로토타입 단순화.
-- `mock_data.json`의 `official_domains`(브랜드 위조 탐지 대상, 586건)는 금융사·공공기관 공식 도메인 실데이터로 교체했지만, `merchants`(가맹점 화이트리스트)·`qshing_reports`(신고 DB)는 여전히 시연용 목업 데이터다.
+- `mock_data.json`의 `official_domains`(브랜드 위조 탐지 대상, 586건)는 금융사·공공기관 공식 도메인 실데이터이나 `merchants`(가맹점 화이트리스트)·`qshing_reports`(신고 DB)는 시연용 목업 데이터다.
