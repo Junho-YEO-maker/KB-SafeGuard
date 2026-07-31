@@ -1,0 +1,10 @@
+# 배포(서빙) 전용 의존성 — torch/transformers 없음.
+# Teacher(URL-BPE Transformer)는 학습에만 쓰이고, 그 지식은 student.onnx로 증류되어
+# onnxruntime만으로 추론한다. 학습 컨테이너와 동일 버전으로 핀 고정해 joblib pickle 호환을 보장한다.
+flask==3.0.3
+gunicorn==23.0.0
+onnxruntime==1.19.2
+lightgbm==4.6.0
+scikit-learn==1.3.2
+numpy==1.24.4
+joblib==1.4.2

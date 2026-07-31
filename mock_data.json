@@ -1,0 +1,2439 @@
+{
+  "merchants": [
+    {
+      "domain": "kickgo-pay.kbstar.com",
+      "name": "킥고 전동킥보드 결제",
+      "category": "mobility",
+      "verified_since": "2023-01-10"
+    },
+    {
+      "domain": "pay.wooribank.com",
+      "name": "우리페이 QR결제",
+      "category": "payment",
+      "verified_since": "2022-06-01"
+    },
+    {
+      "domain": "qr.shinhancard.com",
+      "name": "신한카드 QR결제",
+      "category": "payment",
+      "verified_since": "2022-03-15"
+    },
+    {
+      "domain": "order.kakaopay.com",
+      "name": "카카오페이 주문결제",
+      "category": "food",
+      "verified_since": "2021-11-20"
+    },
+    {
+      "domain": "table.tossplace.com",
+      "name": "토스플레이스 테이블오더",
+      "category": "food",
+      "verified_since": "2023-04-02"
+    },
+    {
+      "domain": "parking.seoul.go.kr",
+      "name": "서울시 공영주차장 정산",
+      "category": "parking",
+      "verified_since": "2020-09-01"
+    },
+    {
+      "domain": "pay.gscaltex.com",
+      "name": "GS칼텍스 셀프주유 결제",
+      "category": "fuel",
+      "verified_since": "2022-01-05"
+    },
+    {
+      "domain": "order.baemin.com",
+      "name": "배달의민족 매장주문",
+      "category": "food",
+      "verified_since": "2021-02-14"
+    },
+    {
+      "domain": "qr.starbucks.co.kr",
+      "name": "스타벅스 사이렌오더",
+      "category": "food",
+      "verified_since": "2020-05-19"
+    },
+    {
+      "domain": "kickgo-pay2.kbstar.com",
+      "name": "킥고 전동킥보드 결제(2지점)",
+      "category": "mobility",
+      "verified_since": "2023-08-22"
+    }
+  ],
+  "official_domains": [
+    {
+      "domain": "7-eleven.co.kr",
+      "brand": "세븐일레븐"
+    },
+    {
+      "domain": "acc.go.kr",
+      "brand": "국립아시아문화전당"
+    },
+    {
+      "domain": "ace.go.kr",
+      "brand": "교원소청심사위원회"
+    },
+    {
+      "domain": "acrc.go.kr",
+      "brand": "청렴연수원"
+    },
+    {
+      "domain": "add.re.kr",
+      "brand": "방위사업청"
+    },
+    {
+      "domain": "aia.co.kr",
+      "brand": "AIA생명"
+    },
+    {
+      "domain": "air.go.kr",
+      "brand": "국가미세먼지정보센터"
+    },
+    {
+      "domain": "andong.go.kr",
+      "brand": "안동시"
+    },
+    {
+      "domain": "ansan.go.kr",
+      "brand": "안산시"
+    },
+    {
+      "domain": "anseong.go.kr",
+      "brand": "안성시"
+    },
+    {
+      "domain": "anyang.go.kr",
+      "brand": "안양시"
+    },
+    {
+      "domain": "archives.go.kr",
+      "brand": "국가기록원"
+    },
+    {
+      "domain": "arirang.com",
+      "brand": "국제방송교류재단"
+    },
+    {
+      "domain": "arko.or.kr",
+      "brand": "한국문화예술위원회"
+    },
+    {
+      "domain": "artdj.kr",
+      "brand": "대전광역시"
+    },
+    {
+      "domain": "arte.or.kr",
+      "brand": "한국문화예술교육진흥원"
+    },
+    {
+      "domain": "asan.go.kr",
+      "brand": "아산시"
+    },
+    {
+      "domain": "assembly.go.kr",
+      "brand": "입법부"
+    },
+    {
+      "domain": "ati.go.kr",
+      "brand": "농식품공무원교육원"
+    },
+    {
+      "domain": "baemin.com",
+      "brand": "배달의민족"
+    },
+    {
+      "domain": "bai.go.kr",
+      "brand": "감사원"
+    },
+    {
+      "domain": "bccard.com",
+      "brand": "BC카드"
+    },
+    {
+      "domain": "bgfretail.com",
+      "brand": "CU"
+    },
+    {
+      "domain": "bgnmh.go.kr",
+      "brand": "국립부곡병원"
+    },
+    {
+      "domain": "boeun.go.kr",
+      "brand": "보은군"
+    },
+    {
+      "domain": "boho.or.kr",
+      "brand": "보호나라(KISA)"
+    },
+    {
+      "domain": "bok.or.kr",
+      "brand": "한국은행"
+    },
+    {
+      "domain": "bokgwon.go.kr",
+      "brand": "복권위원회사무처"
+    },
+    {
+      "domain": "bonghwa.go.kr",
+      "brand": "봉화군"
+    },
+    {
+      "domain": "boseong.go.kr",
+      "brand": "보성군"
+    },
+    {
+      "domain": "brcn.go.kr",
+      "brand": "보령시"
+    },
+    {
+      "domain": "bsbukgu.go.kr",
+      "brand": "북구"
+    },
+    {
+      "domain": "bsdonggu.go.kr",
+      "brand": "동구"
+    },
+    {
+      "domain": "bsgangseo.go.kr",
+      "brand": "강서구"
+    },
+    {
+      "domain": "bsjunggu.go.kr",
+      "brand": "중구"
+    },
+    {
+      "domain": "bsnamgu.go.kr",
+      "brand": "남구"
+    },
+    {
+      "domain": "bsseogu.go.kr",
+      "brand": "서구"
+    },
+    {
+      "domain": "buan.go.kr",
+      "brand": "부안군"
+    },
+    {
+      "domain": "bucheon.go.kr",
+      "brand": "부천시"
+    },
+    {
+      "domain": "burgerking.co.kr",
+      "brand": "버거킹"
+    },
+    {
+      "domain": "busan.go.kr",
+      "brand": "부산광역시"
+    },
+    {
+      "domain": "busanbank.co.kr",
+      "brand": "부산은행"
+    },
+    {
+      "domain": "busanedu.net",
+      "brand": "부산해사고등학교"
+    },
+    {
+      "domain": "busanjin.go.kr",
+      "brand": "부산진구"
+    },
+    {
+      "domain": "buyeo.go.kr",
+      "brand": "부여군"
+    },
+    {
+      "domain": "cbe.go.kr",
+      "brand": "충청북도교육청"
+    },
+    {
+      "domain": "ccourt.go.kr",
+      "brand": "헌법재판소"
+    },
+    {
+      "domain": "cgv.co.kr",
+      "brand": "CGV"
+    },
+    {
+      "domain": "changwon.go.kr",
+      "brand": "창원시"
+    },
+    {
+      "domain": "cheonan.go.kr",
+      "brand": "천안시"
+    },
+    {
+      "domain": "cheongdo.go.kr",
+      "brand": "청도군"
+    },
+    {
+      "domain": "cheongju.go.kr",
+      "brand": "청주시"
+    },
+    {
+      "domain": "cheongyang.go.kr",
+      "brand": "청양군"
+    },
+    {
+      "domain": "chilgok.go.kr",
+      "brand": "칠곡군"
+    },
+    {
+      "domain": "chuncheon.go.kr",
+      "brand": "춘천시"
+    },
+    {
+      "domain": "chungbuk.go.kr",
+      "brand": "충청북도"
+    },
+    {
+      "domain": "chungju.go.kr",
+      "brand": "충주시"
+    },
+    {
+      "domain": "chungnam.go.kr",
+      "brand": "충청남도"
+    },
+    {
+      "domain": "cio.go.kr",
+      "brand": "고위공직자범죄수사처"
+    },
+    {
+      "domain": "citibank.co.kr",
+      "brand": "한국씨티은행"
+    },
+    {
+      "domain": "clip.go.kr",
+      "brand": "문화체육관광부"
+    },
+    {
+      "domain": "cn119.go.kr",
+      "brand": "공주소방서"
+    },
+    {
+      "domain": "cne.go.kr",
+      "brand": "충청남도교육청"
+    },
+    {
+      "domain": "cng.go.kr",
+      "brand": "창녕군"
+    },
+    {
+      "domain": "cnmh.go.kr",
+      "brand": "국립춘천병원"
+    },
+    {
+      "domain": "copyright.or.kr",
+      "brand": "한국저작권위원회"
+    },
+    {
+      "domain": "counseling.go.kr",
+      "brand": "정부합동민원센터"
+    },
+    {
+      "domain": "coupangeats.com",
+      "brand": "쿠팡이츠"
+    },
+    {
+      "domain": "cpa.go.kr",
+      "brand": "중앙경찰학교"
+    },
+    {
+      "domain": "crms.go.kr",
+      "brand": "중앙전파관리소"
+    },
+    {
+      "domain": "cs.go.kr",
+      "brand": "청송군"
+    },
+    {
+      "domain": "customs.go.kr",
+      "brand": "관세청"
+    },
+    {
+      "domain": "cwg.go.kr",
+      "brand": "철원군"
+    },
+    {
+      "domain": "cyber.go.kr",
+      "brand": "사이버경찰청"
+    },
+    {
+      "domain": "daedeok.go.kr",
+      "brand": "대덕구"
+    },
+    {
+      "domain": "daegu.go.kr",
+      "brand": "대구광역시"
+    },
+    {
+      "domain": "daegu.kr",
+      "brand": "중구"
+    },
+    {
+      "domain": "daejeon.go.kr",
+      "brand": "대전광역시"
+    },
+    {
+      "domain": "daishin.com",
+      "brand": "대신증권"
+    },
+    {
+      "domain": "daiso.co.kr",
+      "brand": "다이소"
+    },
+    {
+      "domain": "damyang.go.kr",
+      "brand": "담양군"
+    },
+    {
+      "domain": "dangjin.go.kr",
+      "brand": "당진시"
+    },
+    {
+      "domain": "danyang.go.kr",
+      "brand": "단양군"
+    },
+    {
+      "domain": "dapa.go.kr",
+      "brand": "방위사업청"
+    },
+    {
+      "domain": "db-fi.com",
+      "brand": "DB금융투자"
+    },
+    {
+      "domain": "ddc.go.kr",
+      "brand": "동두천시"
+    },
+    {
+      "domain": "ddm.go.kr",
+      "brand": "동대문구"
+    },
+    {
+      "domain": "dge.go.kr",
+      "brand": "대구광역시교육청"
+    },
+    {
+      "domain": "dgfca.or.kr",
+      "brand": "재단법인대구문화예술진흥원"
+    },
+    {
+      "domain": "dgs.go.kr",
+      "brand": "서구"
+    },
+    {
+      "domain": "dh.go.kr",
+      "brand": "동해시"
+    },
+    {
+      "domain": "dip.or.kr",
+      "brand": "재단법인대구디지털혁신진흥원"
+    },
+    {
+      "domain": "dje.go.kr",
+      "brand": "대전광역시교육청"
+    },
+    {
+      "domain": "djjunggu.go.kr",
+      "brand": "중구"
+    },
+    {
+      "domain": "dnc.go.kr",
+      "brand": "국립대전현충원"
+    },
+    {
+      "domain": "dobong.go.kr",
+      "brand": "도봉구"
+    },
+    {
+      "domain": "donggu.go.kr",
+      "brand": "동구"
+    },
+    {
+      "domain": "donggu.kr",
+      "brand": "동구"
+    },
+    {
+      "domain": "dongjak.go.kr",
+      "brand": "동작구"
+    },
+    {
+      "domain": "dongnae.go.kr",
+      "brand": "동래구"
+    },
+    {
+      "domain": "e-jejubank.com",
+      "brand": "제주은행"
+    },
+    {
+      "domain": "ediya.com",
+      "brand": "이디야커피"
+    },
+    {
+      "domain": "emart.com",
+      "brand": "이마트"
+    },
+    {
+      "domain": "ep.go.kr",
+      "brand": "은평구"
+    },
+    {
+      "domain": "eugenefn.com",
+      "brand": "유진투자증권"
+    },
+    {
+      "domain": "eumseong.go.kr",
+      "brand": "음성군"
+    },
+    {
+      "domain": "fez.go.kr",
+      "brand": "경제자유구역기획단"
+    },
+    {
+      "domain": "forest.go.kr",
+      "brand": "산림청"
+    },
+    {
+      "domain": "fsc.go.kr",
+      "brand": "금융위원회"
+    },
+    {
+      "domain": "fss.or.kr",
+      "brand": "금융감독원"
+    },
+    {
+      "domain": "ftc.go.kr",
+      "brand": "공정거래위원회"
+    },
+    {
+      "domain": "fubonhyundai.com",
+      "brand": "푸본현대생명"
+    },
+    {
+      "domain": "gangbuk.go.kr",
+      "brand": "강북구"
+    },
+    {
+      "domain": "gangdong.go.kr",
+      "brand": "강동구"
+    },
+    {
+      "domain": "ganghwa.go.kr",
+      "brand": "강화군"
+    },
+    {
+      "domain": "gangjin.go.kr",
+      "brand": "강진군"
+    },
+    {
+      "domain": "gangnam.go.kr",
+      "brand": "강남구"
+    },
+    {
+      "domain": "gangneung.go.kr",
+      "brand": "강릉시"
+    },
+    {
+      "domain": "gb.go.kr",
+      "brand": "경상북도"
+    },
+    {
+      "domain": "gb119.go.kr",
+      "brand": "소방학교"
+    },
+    {
+      "domain": "gbe.kr",
+      "brand": "경상북도교육청"
+    },
+    {
+      "domain": "gbgs.go.kr",
+      "brand": "경산시"
+    },
+    {
+      "domain": "gbmg.go.kr",
+      "brand": "문경시"
+    },
+    {
+      "domain": "gbmo.go.kr",
+      "brand": "정부청사관리본부"
+    },
+    {
+      "domain": "gc.go.kr",
+      "brand": "김천시"
+    },
+    {
+      "domain": "gccity.go.kr",
+      "brand": "과천시"
+    },
+    {
+      "domain": "gcon.or.kr",
+      "brand": "경기콘텐츠진흥원"
+    },
+    {
+      "domain": "gcoo.io",
+      "brand": "지쿠(GCOO)"
+    },
+    {
+      "domain": "gen.go.kr",
+      "brand": "광주광역시교육청"
+    },
+    {
+      "domain": "geochang.go.kr",
+      "brand": "거창군"
+    },
+    {
+      "domain": "geoje.go.kr",
+      "brand": "거제시"
+    },
+    {
+      "domain": "geumcheon.go.kr",
+      "brand": "금천구"
+    },
+    {
+      "domain": "geumjeong.go.kr",
+      "brand": "금정구"
+    },
+    {
+      "domain": "geumriver.go.kr",
+      "brand": "금강홍수통제소"
+    },
+    {
+      "domain": "geumsan.go.kr",
+      "brand": "금산군"
+    },
+    {
+      "domain": "gg.go.kr",
+      "brand": "경기도"
+    },
+    {
+      "domain": "ggc.go.kr",
+      "brand": "의회"
+    },
+    {
+      "domain": "gijang.go.kr",
+      "brand": "기장군"
+    },
+    {
+      "domain": "gimhae.go.kr",
+      "brand": "김해시"
+    },
+    {
+      "domain": "gimje.go.kr",
+      "brand": "김제시"
+    },
+    {
+      "domain": "gimpo.go.kr",
+      "brand": "김포시"
+    },
+    {
+      "domain": "gir.go.kr",
+      "brand": "온실가스종합정보센터"
+    },
+    {
+      "domain": "giro.or.kr",
+      "brand": "지로(Giro)"
+    },
+    {
+      "domain": "gjcity.go.kr",
+      "brand": "광주시"
+    },
+    {
+      "domain": "gm.go.kr",
+      "brand": "광명시"
+    },
+    {
+      "domain": "gochang.go.kr",
+      "brand": "고창군"
+    },
+    {
+      "domain": "goe.go.kr",
+      "brand": "경기도교육청"
+    },
+    {
+      "domain": "goesan.go.kr",
+      "brand": "괴산군"
+    },
+    {
+      "domain": "gogung.go.kr",
+      "brand": "국립고궁박물관"
+    },
+    {
+      "domain": "goheung.go.kr",
+      "brand": "고흥군"
+    },
+    {
+      "domain": "gokams.or.kr",
+      "brand": "예술경영지원센터"
+    },
+    {
+      "domain": "gokseong.go.kr",
+      "brand": "곡성군"
+    },
+    {
+      "domain": "gongju.go.kr",
+      "brand": "공주시"
+    },
+    {
+      "domain": "goryeong.go.kr",
+      "brand": "고령군"
+    },
+    {
+      "domain": "goseong.go.kr",
+      "brand": "고성군"
+    },
+    {
+      "domain": "gov.kr",
+      "brand": "정부24"
+    },
+    {
+      "domain": "goyang.go.kr",
+      "brand": "고양시"
+    },
+    {
+      "domain": "gp.go.kr",
+      "brand": "가평군"
+    },
+    {
+      "domain": "greencar.co.kr",
+      "brand": "그린카"
+    },
+    {
+      "domain": "gsretail.com",
+      "brand": "GS25"
+    },
+    {
+      "domain": "gugak.go.kr",
+      "brand": "국립국악원"
+    },
+    {
+      "domain": "gumi.go.kr",
+      "brand": "구미시"
+    },
+    {
+      "domain": "gunpo.go.kr",
+      "brand": "군포시"
+    },
+    {
+      "domain": "gunsan.go.kr",
+      "brand": "군산시"
+    },
+    {
+      "domain": "gunwi.go.kr",
+      "brand": "군위군"
+    },
+    {
+      "domain": "guri.go.kr",
+      "brand": "구리시"
+    },
+    {
+      "domain": "guro.go.kr",
+      "brand": "구로구"
+    },
+    {
+      "domain": "gurye.go.kr",
+      "brand": "구례군"
+    },
+    {
+      "domain": "gwanak.go.kr",
+      "brand": "관악구"
+    },
+    {
+      "domain": "gwangjin.go.kr",
+      "brand": "광진구"
+    },
+    {
+      "domain": "gwangju.go.kr",
+      "brand": "광주광역시"
+    },
+    {
+      "domain": "gwangju.kr",
+      "brand": "서구"
+    },
+    {
+      "domain": "gwangsan.go.kr",
+      "brand": "광산구"
+    },
+    {
+      "domain": "gwangyang.go.kr",
+      "brand": "광양시"
+    },
+    {
+      "domain": "gwd.go.kr",
+      "brand": "강원특별자치도"
+    },
+    {
+      "domain": "gwe.go.kr",
+      "brand": "강원특별자치도교육청"
+    },
+    {
+      "domain": "gwgs.go.kr",
+      "brand": "고성군"
+    },
+    {
+      "domain": "gyeongju.go.kr",
+      "brand": "경주시"
+    },
+    {
+      "domain": "gyeongnam.go.kr",
+      "brand": "경상남도"
+    },
+    {
+      "domain": "gyeryong.go.kr",
+      "brand": "계룡시"
+    },
+    {
+      "domain": "gyeyang.go.kr",
+      "brand": "계양구"
+    },
+    {
+      "domain": "gyo6.net",
+      "brand": "구미전자공업고등학교"
+    },
+    {
+      "domain": "hadong.go.kr",
+      "brand": "하동군"
+    },
+    {
+      "domain": "haenam.go.kr",
+      "brand": "해남군"
+    },
+    {
+      "domain": "haeundae.go.kr",
+      "brand": "해운대구"
+    },
+    {
+      "domain": "haman.go.kr",
+      "brand": "함안군"
+    },
+    {
+      "domain": "hampyeong.go.kr",
+      "brand": "함평군"
+    },
+    {
+      "domain": "hanabank.com",
+      "brand": "하나은행"
+    },
+    {
+      "domain": "hanacard.co.kr",
+      "brand": "하나카드"
+    },
+    {
+      "domain": "hanam.go.kr",
+      "brand": "하남시"
+    },
+    {
+      "domain": "hanasavings.com",
+      "brand": "하나저축은행"
+    },
+    {
+      "domain": "hanaw.com",
+      "brand": "하나증권"
+    },
+    {
+      "domain": "hangeul.go.kr",
+      "brand": "국립한글박물관"
+    },
+    {
+      "domain": "hanwhalife.com",
+      "brand": "한화생명"
+    },
+    {
+      "domain": "hanwhawm.com",
+      "brand": "한화투자증권"
+    },
+    {
+      "domain": "hc.go.kr",
+      "brand": "합천군"
+    },
+    {
+      "domain": "heungkukfire.co.kr",
+      "brand": "흥국화재"
+    },
+    {
+      "domain": "heungkuklife.co.kr",
+      "brand": "흥국생명"
+    },
+    {
+      "domain": "hi-ib.com",
+      "brand": "하이투자증권"
+    },
+    {
+      "domain": "hi.co.kr",
+      "brand": "현대해상"
+    },
+    {
+      "domain": "history.go.kr",
+      "brand": "국사편찬위원회"
+    },
+    {
+      "domain": "hmsec.com",
+      "brand": "현대차증권"
+    },
+    {
+      "domain": "homeplus.co.kr",
+      "brand": "홈플러스"
+    },
+    {
+      "domain": "hometax.go.kr",
+      "brand": "국세청 홈택스"
+    },
+    {
+      "domain": "hongcheon.go.kr",
+      "brand": "홍천군"
+    },
+    {
+      "domain": "hongseong.go.kr",
+      "brand": "홍성군"
+    },
+    {
+      "domain": "hrfco.go.kr",
+      "brand": "한강홍수통제소"
+    },
+    {
+      "domain": "hscity.go.kr",
+      "brand": "화성시"
+    },
+    {
+      "domain": "hsg.go.kr",
+      "brand": "횡성군"
+    },
+    {
+      "domain": "humanrights.go.kr",
+      "brand": "국가인권위원회"
+    },
+    {
+      "domain": "hwasun.go.kr",
+      "brand": "화순군"
+    },
+    {
+      "domain": "hwgeneralins.com",
+      "brand": "한화손해보험"
+    },
+    {
+      "domain": "hygn.go.kr",
+      "brand": "함양군"
+    },
+    {
+      "domain": "hyundaicard.com",
+      "brand": "현대카드"
+    },
+    {
+      "domain": "iaciac.go.kr",
+      "brand": "산업재해보상보험재심사위원회"
+    },
+    {
+      "domain": "ibk.co.kr",
+      "brand": "IBK기업은행"
+    },
+    {
+      "domain": "ibuk5do.go.kr",
+      "brand": "이북5도"
+    },
+    {
+      "domain": "icbp.go.kr",
+      "brand": "부평구"
+    },
+    {
+      "domain": "icdonggu.go.kr",
+      "brand": "동구"
+    },
+    {
+      "domain": "ice.go.kr",
+      "brand": "인천광역시교육청"
+    },
+    {
+      "domain": "icehs.kr",
+      "brand": "인천해사고등학교"
+    },
+    {
+      "domain": "icheon.go.kr",
+      "brand": "이천시"
+    },
+    {
+      "domain": "icjg.go.kr",
+      "brand": "중구"
+    },
+    {
+      "domain": "idblife.com",
+      "brand": "DB생명"
+    },
+    {
+      "domain": "idins.com",
+      "brand": "DB손해보험"
+    },
+    {
+      "domain": "igbf.kr",
+      "brand": "재단법인국악방송"
+    },
+    {
+      "domain": "ihc.go.kr",
+      "brand": "화천군"
+    },
+    {
+      "domain": "iksan.go.kr",
+      "brand": "익산시"
+    },
+    {
+      "domain": "imbank.co.kr",
+      "brand": "iM뱅크(대구은행)"
+    },
+    {
+      "domain": "imeritz.com",
+      "brand": "메리츠증권"
+    },
+    {
+      "domain": "immigration.go.kr",
+      "brand": "출입국.외국인정책본부"
+    },
+    {
+      "domain": "imsil.go.kr",
+      "brand": "임실군"
+    },
+    {
+      "domain": "incheon.go.kr",
+      "brand": "인천광역시"
+    },
+    {
+      "domain": "incheon.kr",
+      "brand": "서구"
+    },
+    {
+      "domain": "inje.go.kr",
+      "brand": "인제군"
+    },
+    {
+      "domain": "interpark.com",
+      "brand": "인터파크 티켓"
+    },
+    {
+      "domain": "ioj.go.kr",
+      "brand": "법무연수원"
+    },
+    {
+      "domain": "iprovest.com",
+      "brand": "교보증권"
+    },
+    {
+      "domain": "jangheung.go.kr",
+      "brand": "장흥군"
+    },
+    {
+      "domain": "jangseong.go.kr",
+      "brand": "장성군"
+    },
+    {
+      "domain": "jangsu.go.kr",
+      "brand": "장수군"
+    },
+    {
+      "domain": "jbbank.co.kr",
+      "brand": "전북은행"
+    },
+    {
+      "domain": "jbe.go.kr",
+      "brand": "전북특별자치도교육청"
+    },
+    {
+      "domain": "jecheon.go.kr",
+      "brand": "제천시"
+    },
+    {
+      "domain": "jeju.go.kr",
+      "brand": "제주특별자치도"
+    },
+    {
+      "domain": "jejusi.go.kr",
+      "brand": "제주시"
+    },
+    {
+      "domain": "jeonbuk.go.kr",
+      "brand": "전북특별자치도"
+    },
+    {
+      "domain": "jeongeup.go.kr",
+      "brand": "정읍시"
+    },
+    {
+      "domain": "jeongseon.go.kr",
+      "brand": "정선군"
+    },
+    {
+      "domain": "jeonju.go.kr",
+      "brand": "전주시"
+    },
+    {
+      "domain": "jeonnam.go.kr",
+      "brand": "전라남도"
+    },
+    {
+      "domain": "jinan.go.kr",
+      "brand": "진안군"
+    },
+    {
+      "domain": "jincheon.go.kr",
+      "brand": "진천군"
+    },
+    {
+      "domain": "jindo.go.kr",
+      "brand": "진도군"
+    },
+    {
+      "domain": "jinju.go.kr",
+      "brand": "진주시"
+    },
+    {
+      "domain": "jje.go.kr",
+      "brand": "제주특별자치도교육청"
+    },
+    {
+      "domain": "jne.go.kr",
+      "brand": "전라남도교육청"
+    },
+    {
+      "domain": "jongno.go.kr",
+      "brand": "종로구"
+    },
+    {
+      "domain": "jp.go.kr",
+      "brand": "증평군"
+    },
+    {
+      "domain": "jungnang.go.kr",
+      "brand": "중랑구"
+    },
+    {
+      "domain": "k-arm.go.kr",
+      "brand": "첨단재생의료및첨단바이오의약품심의위원회사무국"
+    },
+    {
+      "domain": "kakao.com",
+      "brand": "카카오페이(결제창)"
+    },
+    {
+      "domain": "kakaobank.com",
+      "brand": "카카오뱅크"
+    },
+    {
+      "domain": "kakaocorp.com",
+      "brand": "카카오T"
+    },
+    {
+      "domain": "kakaopay.com",
+      "brand": "카카오페이"
+    },
+    {
+      "domain": "kamco.or.kr",
+      "brand": "한국자산관리공사(캠코)"
+    },
+    {
+      "domain": "karts.ac.kr",
+      "brand": "한국예술종합학교"
+    },
+    {
+      "domain": "kasa.go.kr",
+      "brand": "우주항공청"
+    },
+    {
+      "domain": "kats.go.kr",
+      "brand": "국가기술표준원"
+    },
+    {
+      "domain": "kawf.kr",
+      "brand": "한국예술인복지재단"
+    },
+    {
+      "domain": "kbanknow.com",
+      "brand": "케이뱅크"
+    },
+    {
+      "domain": "kbcapital.co.kr",
+      "brand": "KB캐피탈(메인)"
+    },
+    {
+      "domain": "kbinsure.co.kr",
+      "brand": "KB손해보험"
+    },
+    {
+      "domain": "kbkookmin.com",
+      "brand": "KB국민카드"
+    },
+    {
+      "domain": "kbkookmincard.com",
+      "brand": "KB국민카드(모바일)"
+    },
+    {
+      "domain": "kblife.co.kr",
+      "brand": "KB라이프생명"
+    },
+    {
+      "domain": "kbpay.com",
+      "brand": "KB Pay"
+    },
+    {
+      "domain": "kbsavings.com",
+      "brand": "KB저축은행"
+    },
+    {
+      "domain": "kbsec.com",
+      "brand": "KB증권"
+    },
+    {
+      "domain": "kbstar.com",
+      "brand": "KB국민은행"
+    },
+    {
+      "domain": "kcc.go.kr",
+      "brand": "방송통신위원회"
+    },
+    {
+      "domain": "kcdf.or.kr",
+      "brand": "한국공예디자인문화진흥원"
+    },
+    {
+      "domain": "kcg.go.kr",
+      "brand": "해양경찰청"
+    },
+    {
+      "domain": "kcga.go.kr",
+      "brand": "해양경찰교육원"
+    },
+    {
+      "domain": "kcisa.kr",
+      "brand": "한국문화정보원"
+    },
+    {
+      "domain": "kcmf.or.kr",
+      "brand": "시청자미디어재단"
+    },
+    {
+      "domain": "kcopa.or.kr",
+      "brand": "(재)한국저작권보호원"
+    },
+    {
+      "domain": "kdb.co.kr",
+      "brand": "KDB산업은행"
+    },
+    {
+      "domain": "kdblife.co.kr",
+      "brand": "KDB생명"
+    },
+    {
+      "domain": "kdca.go.kr",
+      "brand": "질병관리청"
+    },
+    {
+      "domain": "kdic.or.kr",
+      "brand": "예금보험공사"
+    },
+    {
+      "domain": "kebhana.com",
+      "brand": "하나은행"
+    },
+    {
+      "domain": "kftc.or.kr",
+      "brand": "금융결제원"
+    },
+    {
+      "domain": "khoa.go.kr",
+      "brand": "국립해양조사원"
+    },
+    {
+      "domain": "khs.go.kr",
+      "brand": "국가유산청"
+    },
+    {
+      "domain": "khug.or.kr",
+      "brand": "주택도시보증공사(HUG)"
+    },
+    {
+      "domain": "kibo.or.kr",
+      "brand": "기술보증기금"
+    },
+    {
+      "domain": "kinfa.or.kr",
+      "brand": "서민금융진흥원"
+    },
+    {
+      "domain": "kipo.go.kr",
+      "brand": "특허청"
+    },
+    {
+      "domain": "kisa.or.kr",
+      "brand": "한국인터넷진흥원(KISA)"
+    },
+    {
+      "domain": "kiwoom.com",
+      "brand": "키움증권"
+    },
+    {
+      "domain": "kjbank.com",
+      "brand": "광주은행"
+    },
+    {
+      "domain": "kma.go.kr",
+      "brand": "기상청"
+    },
+    {
+      "domain": "kmrb.or.kr",
+      "brand": "영상물등급위원회"
+    },
+    {
+      "domain": "kmst.go.kr",
+      "brand": "중앙해양안전심판원"
+    },
+    {
+      "domain": "knbank.co.kr",
+      "brand": "경남은행"
+    },
+    {
+      "domain": "knda.go.kr",
+      "brand": "국립외교원"
+    },
+    {
+      "domain": "kndu.ac.kr",
+      "brand": "국방대학교"
+    },
+    {
+      "domain": "knmh.go.kr",
+      "brand": "국립공주병원"
+    },
+    {
+      "domain": "knto.or.kr",
+      "brand": "한국관광공사"
+    },
+    {
+      "domain": "kocca.kr",
+      "brand": "한국콘텐츠진흥원"
+    },
+    {
+      "domain": "kodit.co.kr",
+      "brand": "신용보증기금"
+    },
+    {
+      "domain": "kofiu.go.kr",
+      "brand": "금융정보분석원"
+    },
+    {
+      "domain": "konos.go.kr",
+      "brand": "국립장기조직혈액관리원"
+    },
+    {
+      "domain": "koreaexim.go.kr",
+      "brand": "한국수출입은행"
+    },
+    {
+      "domain": "koreafilm.or.kr",
+      "brand": "한국영상자료원"
+    },
+    {
+      "domain": "korean.go.kr",
+      "brand": "국립국어원"
+    },
+    {
+      "domain": "koreanpc.kr",
+      "brand": "대한장애인체육회"
+    },
+    {
+      "domain": "koreanre.co.kr",
+      "brand": "코리안리"
+    },
+    {
+      "domain": "koreapost.go.kr",
+      "brand": "우정사업본부"
+    },
+    {
+      "domain": "korec.go.kr",
+      "brand": "전기위원회"
+    },
+    {
+      "domain": "kostat.go.kr",
+      "brand": "통계청"
+    },
+    {
+      "domain": "kpf.or.kr",
+      "brand": "한국언론진흥재단"
+    },
+    {
+      "domain": "kpia.go.kr",
+      "brand": "경찰수사연수원"
+    },
+    {
+      "domain": "ksd.or.kr",
+      "brand": "한국예탁결제원"
+    },
+    {
+      "domain": "ksif.or.kr",
+      "brand": "세종학당재단"
+    },
+    {
+      "domain": "ktc.go.kr",
+      "brand": "무역위원회"
+    },
+    {
+      "domain": "ktv.go.kr",
+      "brand": "한국정책방송원"
+    },
+    {
+      "domain": "kyobo.com",
+      "brand": "교보생명"
+    },
+    {
+      "domain": "lina.co.kr",
+      "brand": "라이나생명"
+    },
+    {
+      "domain": "logodi.go.kr",
+      "brand": "지방자치인재개발원"
+    },
+    {
+      "domain": "lottecard.co.kr",
+      "brand": "롯데카드"
+    },
+    {
+      "domain": "lottecinema.co.kr",
+      "brand": "롯데시네마"
+    },
+    {
+      "domain": "lotteins.co.kr",
+      "brand": "롯데손해보험"
+    },
+    {
+      "domain": "ltikorea.or.kr",
+      "brand": "한국문학번역원"
+    },
+    {
+      "domain": "mafra.go.kr",
+      "brand": "농림축산식품부"
+    },
+    {
+      "domain": "mapo.go.kr",
+      "brand": "마포구"
+    },
+    {
+      "domain": "mcdonalds.co.kr",
+      "brand": "맥도날드"
+    },
+    {
+      "domain": "mcst.go.kr",
+      "brand": "문화체육관광부"
+    },
+    {
+      "domain": "me.go.kr",
+      "brand": "환경부"
+    },
+    {
+      "domain": "megabox.co.kr",
+      "brand": "메가박스"
+    },
+    {
+      "domain": "meritzfire.com",
+      "brand": "메리츠화재"
+    },
+    {
+      "domain": "metlife.co.kr",
+      "brand": "메트라이프생명"
+    },
+    {
+      "domain": "mfds.go.kr",
+      "brand": "식품의약품안전처"
+    },
+    {
+      "domain": "mggeneralins.com",
+      "brand": "MG손해보험"
+    },
+    {
+      "domain": "michuhol.go.kr",
+      "brand": "미추홀구"
+    },
+    {
+      "domain": "mil.kr",
+      "brand": "국방홍보원"
+    },
+    {
+      "domain": "minimumwage.go.kr",
+      "brand": "최저임금위원회"
+    },
+    {
+      "domain": "miraeasset.com",
+      "brand": "미래에셋생명"
+    },
+    {
+      "domain": "miryang.go.kr",
+      "brand": "밀양시"
+    },
+    {
+      "domain": "mma.go.kr",
+      "brand": "병무청"
+    },
+    {
+      "domain": "mmca.go.kr",
+      "brand": "국립현대미술관"
+    },
+    {
+      "domain": "mnd.go.kr",
+      "brand": "국방부"
+    },
+    {
+      "domain": "mnth.go.kr",
+      "brand": "국립마산병원"
+    },
+    {
+      "domain": "moduparking.com",
+      "brand": "모두의주차장"
+    },
+    {
+      "domain": "moe.go.kr",
+      "brand": "교육부"
+    },
+    {
+      "domain": "moef.go.kr",
+      "brand": "기획재정부"
+    },
+    {
+      "domain": "moel.go.kr",
+      "brand": "고용노동부"
+    },
+    {
+      "domain": "mof.go.kr",
+      "brand": "해양수산부"
+    },
+    {
+      "domain": "mofa.go.kr",
+      "brand": "외교부"
+    },
+    {
+      "domain": "mogef.go.kr",
+      "brand": "여성가족부"
+    },
+    {
+      "domain": "mohw.go.kr",
+      "brand": "보건복지부"
+    },
+    {
+      "domain": "mois.go.kr",
+      "brand": "행정안전부"
+    },
+    {
+      "domain": "moj.go.kr",
+      "brand": "법무부"
+    },
+    {
+      "domain": "mokpo.go.kr",
+      "brand": "목포시"
+    },
+    {
+      "domain": "moleg.go.kr",
+      "brand": "법제처"
+    },
+    {
+      "domain": "molit.go.kr",
+      "brand": "국토교통부"
+    },
+    {
+      "domain": "motie.go.kr",
+      "brand": "산업통상자원부"
+    },
+    {
+      "domain": "mpm.go.kr",
+      "brand": "인사혁신처"
+    },
+    {
+      "domain": "mpva.go.kr",
+      "brand": "국립서울현충원"
+    },
+    {
+      "domain": "msit.go.kr",
+      "brand": "과학기술정보통신부"
+    },
+    {
+      "domain": "mss.go.kr",
+      "brand": "중소벤처기업부"
+    },
+    {
+      "domain": "mtc.go.kr",
+      "brand": "대도시권광역교통위원회"
+    },
+    {
+      "domain": "muan.go.kr",
+      "brand": "무안군"
+    },
+    {
+      "domain": "much.go.kr",
+      "brand": "대한민국역사박물관"
+    },
+    {
+      "domain": "muju.go.kr",
+      "brand": "무주군"
+    },
+    {
+      "domain": "museum.go.kr",
+      "brand": "국립중앙박물관"
+    },
+    {
+      "domain": "myangel.co.kr",
+      "brand": "동양생명"
+    },
+    {
+      "domain": "myasset.com",
+      "brand": "유안타증권"
+    },
+    {
+      "domain": "naa.go.kr",
+      "brand": "대한민국예술원"
+    },
+    {
+      "domain": "naacc.go.kr",
+      "brand": "행정중심복합도시건설청"
+    },
+    {
+      "domain": "naas.go.kr",
+      "brand": "국립농업과학원"
+    },
+    {
+      "domain": "naju.go.kr",
+      "brand": "나주시"
+    },
+    {
+      "domain": "najumh.go.kr",
+      "brand": "국립나주병원"
+    },
+    {
+      "domain": "nakdongriver.go.kr",
+      "brand": "낙동강홍수통제소"
+    },
+    {
+      "domain": "namdong.go.kr",
+      "brand": "남동구"
+    },
+    {
+      "domain": "namhae.go.kr",
+      "brand": "남해군"
+    },
+    {
+      "domain": "namwon.go.kr",
+      "brand": "남원시"
+    },
+    {
+      "domain": "naqs.go.kr",
+      "brand": "국립농산물품질관리원"
+    },
+    {
+      "domain": "naver.com",
+      "brand": "네이버페이"
+    },
+    {
+      "domain": "ncmh.go.kr",
+      "brand": "국립정신건강센터"
+    },
+    {
+      "domain": "ndmi.go.kr",
+      "brand": "국립재난안전연구원"
+    },
+    {
+      "domain": "ndti.go.kr",
+      "brand": "국가민방위재난안전교육원"
+    },
+    {
+      "domain": "nec.go.kr",
+      "brand": "중앙선거관리위원회"
+    },
+    {
+      "domain": "neti.go.kr",
+      "brand": "중앙교육연수원"
+    },
+    {
+      "domain": "nfa.go.kr",
+      "brand": "소방청"
+    },
+    {
+      "domain": "nfire.go.kr",
+      "brand": "국립소방연구원"
+    },
+    {
+      "domain": "nfm.go.kr",
+      "brand": "국립민속박물관"
+    },
+    {
+      "domain": "nfqs.go.kr",
+      "brand": "국립수산물품질관리원"
+    },
+    {
+      "domain": "nfs.go.kr",
+      "brand": "국립과학수사연구원"
+    },
+    {
+      "domain": "nfsa.go.kr",
+      "brand": "중앙소방학교"
+    },
+    {
+      "domain": "ngcc.go.kr",
+      "brand": "사행산업통합감독위원회"
+    },
+    {
+      "domain": "ngii.go.kr",
+      "brand": "국토지리정보원"
+    },
+    {
+      "domain": "nhfire.co.kr",
+      "brand": "NH농협손해보험"
+    },
+    {
+      "domain": "nhi.go.kr",
+      "brand": "국가공무원인재개발원"
+    },
+    {
+      "domain": "nhqv.com",
+      "brand": "NH투자증권"
+    },
+    {
+      "domain": "nhsavingsbank.co.kr",
+      "brand": "NH저축은행"
+    },
+    {
+      "domain": "nias.go.kr",
+      "brand": "국립축산과학원"
+    },
+    {
+      "domain": "nibr.go.kr",
+      "brand": "국립생물자원관"
+    },
+    {
+      "domain": "nics.go.kr",
+      "brand": "국립식량과학원"
+    },
+    {
+      "domain": "nier.go.kr",
+      "brand": "국립환경과학원"
+    },
+    {
+      "domain": "nifds.go.kr",
+      "brand": "식품의약품안전평가원"
+    },
+    {
+      "domain": "nifs.go.kr",
+      "brand": "국립수산과학원"
+    },
+    {
+      "domain": "nihc.go.kr",
+      "brand": "국립무형유산원"
+    },
+    {
+      "domain": "nihhs.go.kr",
+      "brand": "국립원예특작과학원"
+    },
+    {
+      "domain": "niied.go.kr",
+      "brand": "국립국제교육원"
+    },
+    {
+      "domain": "nims.go.kr",
+      "brand": "국립기상과학원"
+    },
+    {
+      "domain": "nirs.go.kr",
+      "brand": "국가정보자원관리원"
+    },
+    {
+      "domain": "nis.go.kr",
+      "brand": "국가정보원"
+    },
+    {
+      "domain": "nise.go.kr",
+      "brand": "국립특수교육원"
+    },
+    {
+      "domain": "nl.go.kr",
+      "brand": "국립중앙도서관"
+    },
+    {
+      "domain": "nld.go.kr",
+      "brand": "국립장애인도서관"
+    },
+    {
+      "domain": "nlrc.go.kr",
+      "brand": "중앙노동위원회"
+    },
+    {
+      "domain": "nmf.or.kr",
+      "brand": "국립박물관문화재단"
+    },
+    {
+      "domain": "nmhc.go.kr",
+      "brand": "국립망향의동산관리원"
+    },
+    {
+      "domain": "nmkpg.go.kr",
+      "brand": "국립대한민국임시정부기념관"
+    },
+    {
+      "domain": "nmpnt.go.kr",
+      "brand": "국립해양측위정보원"
+    },
+    {
+      "domain": "nonghyup.com",
+      "brand": "NH농협은행"
+    },
+    {
+      "domain": "nonsan.go.kr",
+      "brand": "논산시"
+    },
+    {
+      "domain": "nowon.kr",
+      "brand": "노원구"
+    },
+    {
+      "domain": "nph.go.kr",
+      "brand": "경찰병원"
+    },
+    {
+      "domain": "nrc.go.kr",
+      "brand": "국립재활원"
+    },
+    {
+      "domain": "nrich.go.kr",
+      "brand": "국립문화유산연구원"
+    },
+    {
+      "domain": "nssc.go.kr",
+      "brand": "원자력안전위원회"
+    },
+    {
+      "domain": "ntok.go.kr",
+      "brand": "국립중앙극장"
+    },
+    {
+      "domain": "nts.go.kr",
+      "brand": "국세청"
+    },
+    {
+      "domain": "nyj.go.kr",
+      "brand": "남양주시"
+    },
+    {
+      "domain": "oc.go.kr",
+      "brand": "옥천군"
+    },
+    {
+      "domain": "ofhi.go.kr",
+      "brand": "해양수산인재개발원"
+    },
+    {
+      "domain": "oka.go.kr",
+      "brand": "재외동포청"
+    },
+    {
+      "domain": "oksavingsbank.com",
+      "brand": "OK저축은행"
+    },
+    {
+      "domain": "oliveyoung.co.kr",
+      "brand": "올리브영"
+    },
+    {
+      "domain": "ongjin.go.kr",
+      "brand": "옹진군"
+    },
+    {
+      "domain": "osan.go.kr",
+      "brand": "오산시"
+    },
+    {
+      "domain": "pa.go.kr",
+      "brand": "대통령기록관"
+    },
+    {
+      "domain": "paju.go.kr",
+      "brand": "파주시"
+    },
+    {
+      "domain": "paybooc.co.kr",
+      "brand": "비씨카드(페이북)"
+    },
+    {
+      "domain": "payinfo.or.kr",
+      "brand": "어카운트인포"
+    },
+    {
+      "domain": "pc.go.kr",
+      "brand": "평창군"
+    },
+    {
+      "domain": "pen.go.kr",
+      "brand": "부산광역시교육청"
+    },
+    {
+      "domain": "phrdi.go.kr",
+      "brand": "경찰인재개발원"
+    },
+    {
+      "domain": "pipc.go.kr",
+      "brand": "개인정보보호위원회"
+    },
+    {
+      "domain": "pocheon.go.kr",
+      "brand": "포천시"
+    },
+    {
+      "domain": "pohang.go.kr",
+      "brand": "포항시"
+    },
+    {
+      "domain": "police.ac.kr",
+      "brand": "경찰대학"
+    },
+    {
+      "domain": "police.go.kr",
+      "brand": "경찰청"
+    },
+    {
+      "domain": "portbusan.go.kr",
+      "brand": "부산지방해양수산청"
+    },
+    {
+      "domain": "pps.go.kr",
+      "brand": "조달청"
+    },
+    {
+      "domain": "president.go.kr",
+      "brand": "대통령비서실"
+    },
+    {
+      "domain": "pss.go.kr",
+      "brand": "대통령경호처"
+    },
+    {
+      "domain": "pyeongtaek.go.kr",
+      "brand": "평택시"
+    },
+    {
+      "domain": "qia.go.kr",
+      "brand": "농림축산검역본부"
+    },
+    {
+      "domain": "rda.go.kr",
+      "brand": "농촌진흥청"
+    },
+    {
+      "domain": "rescue.go.kr",
+      "brand": "중앙119구조본부"
+    },
+    {
+      "domain": "rra.go.kr",
+      "brand": "국립전파연구원"
+    },
+    {
+      "domain": "rrncc.go.kr",
+      "brand": "주민등록번호변경위원회"
+    },
+    {
+      "domain": "sac.or.kr",
+      "brand": "예술의전당"
+    },
+    {
+      "domain": "sacheon.go.kr",
+      "brand": "사천시"
+    },
+    {
+      "domain": "saemangeum.go.kr",
+      "brand": "새만금개발청"
+    },
+    {
+      "domain": "saha.go.kr",
+      "brand": "사하구"
+    },
+    {
+      "domain": "samcheok.go.kr",
+      "brand": "삼척시"
+    },
+    {
+      "domain": "samsungcard.com",
+      "brand": "삼성카드"
+    },
+    {
+      "domain": "samsungfire.com",
+      "brand": "삼성화재"
+    },
+    {
+      "domain": "samsunglife.com",
+      "brand": "삼성생명"
+    },
+    {
+      "domain": "samsungpop.com",
+      "brand": "삼성증권"
+    },
+    {
+      "domain": "sancheong.go.kr",
+      "brand": "산청군"
+    },
+    {
+      "domain": "sangju.go.kr",
+      "brand": "상주시"
+    },
+    {
+      "domain": "sasang.go.kr",
+      "brand": "사상구"
+    },
+    {
+      "domain": "sb.go.kr",
+      "brand": "성북구"
+    },
+    {
+      "domain": "sbisb.co.kr",
+      "brand": "SBI저축은행"
+    },
+    {
+      "domain": "science.go.kr",
+      "brand": "국립중앙과학관"
+    },
+    {
+      "domain": "sciencecenter.go.kr",
+      "brand": "국립과천과학관"
+    },
+    {
+      "domain": "scourt.go.kr",
+      "brand": "대법원"
+    },
+    {
+      "domain": "sctc.kr",
+      "brand": "세종도시교통공사"
+    },
+    {
+      "domain": "sd.go.kr",
+      "brand": "성동구"
+    },
+    {
+      "domain": "sdm.go.kr",
+      "brand": "서대문구"
+    },
+    {
+      "domain": "seamuse.go.kr",
+      "brand": "국립해양유산연구소"
+    },
+    {
+      "domain": "seed.go.kr",
+      "brand": "국립종자원"
+    },
+    {
+      "domain": "sejong.go.kr",
+      "brand": "세종특별자치시"
+    },
+    {
+      "domain": "sen.go.kr",
+      "brand": "서울특별시교육청"
+    },
+    {
+      "domain": "seocheon.go.kr",
+      "brand": "서천군"
+    },
+    {
+      "domain": "seocho.go.kr",
+      "brand": "서초구"
+    },
+    {
+      "domain": "seogu.go.kr",
+      "brand": "서구"
+    },
+    {
+      "domain": "seogwipo.go.kr",
+      "brand": "서귀포시"
+    },
+    {
+      "domain": "seongnam.go.kr",
+      "brand": "성남시"
+    },
+    {
+      "domain": "seosan.go.kr",
+      "brand": "서산시"
+    },
+    {
+      "domain": "seoul.go.kr",
+      "brand": "서울시"
+    },
+    {
+      "domain": "seoul.kr",
+      "brand": "중구"
+    },
+    {
+      "domain": "sgic.co.kr",
+      "brand": "서울보증보험(SGI)"
+    },
+    {
+      "domain": "shinan.go.kr",
+      "brand": "신안군"
+    },
+    {
+      "domain": "shinhan.com",
+      "brand": "신한은행"
+    },
+    {
+      "domain": "shinhancard.com",
+      "brand": "신한카드"
+    },
+    {
+      "domain": "shinhanlife.co.kr",
+      "brand": "신한라이프"
+    },
+    {
+      "domain": "shinhansavings.com",
+      "brand": "신한저축은행"
+    },
+    {
+      "domain": "shinhansec.com",
+      "brand": "신한투자증권"
+    },
+    {
+      "domain": "shinyoung.com",
+      "brand": "신영증권"
+    },
+    {
+      "domain": "siheung.go.kr",
+      "brand": "시흥시"
+    },
+    {
+      "domain": "simpan.go.kr",
+      "brand": "건강보험분쟁조정위원회사무국"
+    },
+    {
+      "domain": "sj.go.kr",
+      "brand": "성주군"
+    },
+    {
+      "domain": "sjcf.or.kr",
+      "brand": "재단법인세종시문화관광재단"
+    },
+    {
+      "domain": "sje.go.kr",
+      "brand": "세종특별자치시교육청"
+    },
+    {
+      "domain": "sjfmc.or.kr",
+      "brand": "세종특별자치시시설관리공단"
+    },
+    {
+      "domain": "sjhle.or.kr",
+      "brand": "재단법인세종인재평생교육진흥원"
+    },
+    {
+      "domain": "socar.kr",
+      "brand": "쏘카(SOCAR)"
+    },
+    {
+      "domain": "sokcho.go.kr",
+      "brand": "속초시"
+    },
+    {
+      "domain": "songpa.go.kr",
+      "brand": "송파구"
+    },
+    {
+      "domain": "sorokdo.go.kr",
+      "brand": "국립소록도병원"
+    },
+    {
+      "domain": "spo.go.kr",
+      "brand": "대검찰청"
+    },
+    {
+      "domain": "sports.or.kr",
+      "brand": "대한체육회"
+    },
+    {
+      "domain": "standardchartered.co.kr",
+      "brand": "SC제일은행"
+    },
+    {
+      "domain": "starbucks.co.kr",
+      "brand": "스타벅스"
+    },
+    {
+      "domain": "suhyup-bank.com",
+      "brand": "Sh수협은행"
+    },
+    {
+      "domain": "sunchang.go.kr",
+      "brand": "순창군"
+    },
+    {
+      "domain": "suncheon.go.kr",
+      "brand": "순천시"
+    },
+    {
+      "domain": "suseong.kr",
+      "brand": "수성구"
+    },
+    {
+      "domain": "suwon.go.kr",
+      "brand": "수원시"
+    },
+    {
+      "domain": "suyeong.go.kr",
+      "brand": "수영구"
+    },
+    {
+      "domain": "taean.go.kr",
+      "brand": "태안군"
+    },
+    {
+      "domain": "taebaek.go.kr",
+      "brand": "태백시"
+    },
+    {
+      "domain": "tbmokpo.go.kr",
+      "brand": "국립목포병원"
+    },
+    {
+      "domain": "theswing.co.kr",
+      "brand": "스윙(SWING)"
+    },
+    {
+      "domain": "tmoney.co.kr",
+      "brand": "티머니(Tmoney)"
+    },
+    {
+      "domain": "tongyeong.go.kr",
+      "brand": "통영시"
+    },
+    {
+      "domain": "toss.im",
+      "brand": "토스(Toss)"
+    },
+    {
+      "domain": "tossbank.com",
+      "brand": "토스뱅크"
+    },
+    {
+      "domain": "tosspayments.com",
+      "brand": "토스페이먼츠"
+    },
+    {
+      "domain": "tossplace.com",
+      "brand": "토스플레이스"
+    },
+    {
+      "domain": "tpf.or.kr",
+      "brand": "태권도진흥재단"
+    },
+    {
+      "domain": "truefriend.com",
+      "brand": "한국투자증권"
+    },
+    {
+      "domain": "twosome.co.kr",
+      "brand": "투썸플레이스"
+    },
+    {
+      "domain": "ui4u.go.kr",
+      "brand": "의정부시"
+    },
+    {
+      "domain": "uiryeong.go.kr",
+      "brand": "의령군"
+    },
+    {
+      "domain": "uiwang.go.kr",
+      "brand": "의왕시"
+    },
+    {
+      "domain": "uljin.go.kr",
+      "brand": "울진군"
+    },
+    {
+      "domain": "ulleung.go.kr",
+      "brand": "울릉군"
+    },
+    {
+      "domain": "ulsan.go.kr",
+      "brand": "울산광역시"
+    },
+    {
+      "domain": "ulsan.kr",
+      "brand": "중구"
+    },
+    {
+      "domain": "ulsannamgu.go.kr",
+      "brand": "남구"
+    },
+    {
+      "domain": "uniedu.go.kr",
+      "brand": "국립통일교육원"
+    },
+    {
+      "domain": "unikorea.go.kr",
+      "brand": "통일부"
+    },
+    {
+      "domain": "usc.go.kr",
+      "brand": "의성군"
+    },
+    {
+      "domain": "use.go.kr",
+      "brand": "울산광역시교육청"
+    },
+    {
+      "domain": "wando.go.kr",
+      "brand": "완도군"
+    },
+    {
+      "domain": "wanju.go.kr",
+      "brand": "완주군"
+    },
+    {
+      "domain": "welcomebank.co.kr",
+      "brand": "웰컴저축은행"
+    },
+    {
+      "domain": "wonju.go.kr",
+      "brand": "원주시"
+    },
+    {
+      "domain": "wooribank.com",
+      "brand": "우리은행"
+    },
+    {
+      "domain": "wooricard.com",
+      "brand": "우리페이(결제)"
+    },
+    {
+      "domain": "yangcheon.go.kr",
+      "brand": "양천구"
+    },
+    {
+      "domain": "yanggu.go.kr",
+      "brand": "양구군"
+    },
+    {
+      "domain": "yangju.go.kr",
+      "brand": "양주시"
+    },
+    {
+      "domain": "yangsan.go.kr",
+      "brand": "양산시"
+    },
+    {
+      "domain": "yangyang.go.kr",
+      "brand": "양양군"
+    },
+    {
+      "domain": "yc.go.kr",
+      "brand": "영천시"
+    },
+    {
+      "domain": "ycg.kr",
+      "brand": "예천군"
+    },
+    {
+      "domain": "yd.go.kr",
+      "brand": "영덕군"
+    },
+    {
+      "domain": "yd21.go.kr",
+      "brand": "영동군"
+    },
+    {
+      "domain": "ydp.go.kr",
+      "brand": "영등포구"
+    },
+    {
+      "domain": "yeoju.go.kr",
+      "brand": "여주시"
+    },
+    {
+      "domain": "yeoncheon.go.kr",
+      "brand": "연천군"
+    },
+    {
+      "domain": "yeongam.go.kr",
+      "brand": "영암군"
+    },
+    {
+      "domain": "yeongdo.go.kr",
+      "brand": "영도구"
+    },
+    {
+      "domain": "yeonggwang.go.kr",
+      "brand": "영광군"
+    },
+    {
+      "domain": "yeongju.go.kr",
+      "brand": "영주시"
+    },
+    {
+      "domain": "yeongsanriver.go.kr",
+      "brand": "영산강홍수통제소"
+    },
+    {
+      "domain": "yeonje.go.kr",
+      "brand": "연제구"
+    },
+    {
+      "domain": "yeonsu.go.kr",
+      "brand": "연수구"
+    },
+    {
+      "domain": "yeosu.go.kr",
+      "brand": "여수시"
+    },
+    {
+      "domain": "yesan.go.kr",
+      "brand": "예산군"
+    },
+    {
+      "domain": "yogiyo.co.kr",
+      "brand": "요기요"
+    },
+    {
+      "domain": "yongin.go.kr",
+      "brand": "용인시"
+    },
+    {
+      "domain": "yongsan.go.kr",
+      "brand": "용산구"
+    },
+    {
+      "domain": "yp21.go.kr",
+      "brand": "양평군"
+    },
+    {
+      "domain": "yuseong.go.kr",
+      "brand": "유성구"
+    },
+    {
+      "domain": "yw.go.kr",
+      "brand": "영월군"
+    },
+    {
+      "domain": "yyg.go.kr",
+      "brand": "영양군"
+    }
+  ],
+  "qshing_reports": [
+    {
+      "id": 1,
+      "place": "신촌 연세로 공영 주차장",
+      "lat": 37.5599,
+      "lng": 126.9368,
+      "reported_url": "http://parking-seoul-pay.xyz/fee",
+      "reported_at": "2026-07-20T14:32:00",
+      "report_count": 7
+    },
+    {
+      "id": 2,
+      "place": "홍대입구역 2번 출구 킥보드 거치대",
+      "lat": 37.5571,
+      "lng": 126.9245,
+      "reported_url": "http://kickgo-pay-kbstar.com.ru/scan",
+      "reported_at": "2026-07-22T09:10:00",
+      "report_count": 3
+    },
+    {
+      "id": 3,
+      "place": "강남역 11번 출구 포장마차 거리",
+      "lat": 37.4979,
+      "lng": 127.0276,
+      "reported_url": "http://order-baemln.top/table12",
+      "reported_at": "2026-07-25T19:45:00",
+      "report_count": 12
+    }
+  ]
+}

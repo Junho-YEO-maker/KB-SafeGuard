@@ -1,0 +1,16 @@
+{
+  "threshold_block": 0.9818181818181818,
+  "threshold_warn": 0.7902222222222223,
+  "abstain_p": 0.05,
+  "trained_mode": "FULL",
+  "time_based_split": true,
+  "has_student": true,
+  "has_teacher_distillation": true,
+  "calib_fpr_at_block": 0.0013476390400663453,
+  "calib_tpr_at_block": 0.4304959465903672,
+  "calib_fpr_at_warn": 0.029648058881459598,
+  "calib_tpr_at_warn": 0.7565569861707201,
+  "dataset_size": 300000,
+  "train_pool_size": 278289,
+  "held_out_test_size": 21711
+}

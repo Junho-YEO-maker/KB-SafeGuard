@@ -1,0 +1,21 @@
+# 학습(train.py/evaluate.py) 재현용 전체 의존성. 배포 이미지에는 쓰이지 않는다 — 배포는
+# requirements-serve.txt 만 사용한다 (Dockerfile 참고).
+#
+# GPU 학습 환경(예: nvidia/cuda 계열 이미지, CUDA 11.3+)에서 아래를 설치한 뒤 실행한다:
+#   pip install -r requirements.txt
+#   python3 train.py --full && python3 evaluate.py --full
+#
+# torch는 사용 중인 CUDA 버전에 맞춰 별도 설치를 권장한다 (예: 이 프로토타입 개발 환경은
+# torch 1.12.0+cu113을 이미지에 포함한 ufoym/deepo 베이스를 사용했다).
+scikit-learn==1.3.2
+lightgbm==4.6.0
+transformers==4.30.2
+tokenizers==0.13.3
+onnx==1.17.0
+onnxruntime==1.19.2
+flask==3.0.3
+gunicorn==23.0.0
+joblib==1.4.2
+pandas
+numpy
+requests

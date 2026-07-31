@@ -1,0 +1,15 @@
+# 학습 전용 코드·원천 데이터는 배포 이미지 빌드 컨텍스트에서 제외한다.
+train.py
+evaluate.py
+data/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+.git
+.gitignore
+*.md
+!README.md
+
+# 환경변수 파일 — API 키가 이미지에 들어가지 않도록 반드시 제외
+.env

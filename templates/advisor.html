@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사후 대처 도우미 — KB 세이프가드</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#121a2b; --panel2:#182338; --line:#26324a;
+    --text:#eef2fb; --sub:#8fa0c2; --accent:#4f7cff;
+    --green:#22c55e; --red:#ef4444; --orange:#f59e0b; --yellow:#eab308; --blue:#3b82f6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Pretendard,sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%, #16213a 0%, var(--bg) 60%);
+    color:var(--text); min-height:100vh; padding:32px 16px 48px;
+  }
+  .wrap{max-width:760px; margin:0 auto}
+  .topnav{display:flex; gap:8px; justify-content:center; margin-bottom:18px}
+  .nav-link{color:var(--sub); text-decoration:none; padding:8px 16px; border-radius:999px; border:1px solid var(--line); font-size:13px; font-weight:600}
+  .nav-link.active{background:var(--accent); color:#fff; border-color:var(--accent)}
+  header{text-align:center; margin-bottom:20px}
+  header h1{font-size:24px; margin:0 0 6px; letter-spacing:-0.02em}
+  header p{color:var(--sub); margin:0; font-size:13.5px}
+
+  .chat-shell{
+    display:flex; flex-direction:column; height:min(680px, 74vh);
+    background:var(--panel); border:1px solid var(--line); border-radius:18px; overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,.35);
+  }
+  .chat-topbar{display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid var(--line); background:var(--panel2)}
+  .chat-topbar .title{font-weight:700; font-size:14px}
+  .urgency-pill{font-size:11.5px; font-weight:700; padding:5px 12px; border-radius:999px; border:1px solid var(--line); color:var(--sub)}
+  .urgency-pill.CRITICAL{background:#7f1d1d55; color:#fca5a5; border-color:var(--red)}
+  .urgency-pill.HIGH{background:#78350f55; color:#fdba74; border-color:var(--orange)}
+  .urgency-pill.NORMAL{background:#1e3a8a44; color:#93c5fd; border-color:var(--blue)}
+
+  .starter-row{display:flex; flex-wrap:wrap; gap:6px; padding:10px 14px; border-bottom:1px solid var(--line)}
+  .starter-chip{background:var(--panel2); border:1px solid var(--line); border-radius:999px; padding:7px 13px; font-size:12px; cursor:pointer; color:var(--text)}
+  .starter-chip:hover{border-color:var(--accent)}
+
+  .chat-log{flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px}
+  .msg{max-width:82%; padding:11px 14px; border-radius:15px; font-size:13.5px; line-height:1.6}
+  .msg.user{align-self:flex-end; background:var(--accent); color:#fff; border-bottom-right-radius:4px}
+  .msg.assistant{align-self:flex-start; background:var(--panel2); border:1px solid var(--line); border-bottom-left-radius:4px; max-width:88%}
+  .msg-text{white-space:pre-wrap}
+  .msg .meta{font-size:10.5px; color:var(--sub); margin-top:8px; display:flex; align-items:center; gap:6px}
+  .gt-strip{font-weight:800; font-size:12.5px; margin-bottom:6px}
+  .gt-strip.CRITICAL{color:#fca5a5}
+  .gt-strip.HIGH{color:#fdba74}
+  .gt-strip.NORMAL{color:#93c5fd}
+  .quick-replies{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+  .quick-chip{background:#0a1428; border:1px solid var(--line); color:var(--text); border-radius:999px; padding:6px 12px; font-size:11.5px; cursor:pointer}
+  .quick-chip:hover{border-color:var(--accent)}
+  .citation-block{margin-top:8px; padding:9px 10px; background:#0a1428; border-radius:9px; font-size:12px; line-height:1.55}
+  .citation-block .law{color:var(--sub); font-size:11px; margin-bottom:3px; font-weight:700}
+  .copy-inline{margin-top:8px; background:#0a1428; border:1px solid var(--line); color:var(--text); border-radius:8px; padding:5px 12px; font-size:11.5px; cursor:pointer}
+  .copy-inline:hover{border-color:var(--accent)}
+
+  .chat-inputbar{display:flex; gap:8px; padding:12px; border-top:1px solid var(--line); background:var(--panel2)}
+  .chat-inputbar input{
+    flex:1; background:#0a1428; border:1px solid var(--line); border-radius:999px; padding:11px 16px;
+    color:var(--text); font-size:14px; font-family:inherit;
+  }
+  .chat-inputbar input:focus{outline:2px solid var(--accent)}
+  .icon-btn{
+    width:42px; height:42px; min-width:42px; border-radius:50%; border:1px solid var(--line); background:#0a1428;
+    color:var(--text); font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  }
+  .icon-btn:hover{border-color:var(--accent)}
+  .icon-btn.recording{background:var(--red); color:#fff; border-color:var(--red); animation:mic-pulse 1s ease-in-out infinite}
+  @keyframes mic-pulse{0%,100%{opacity:1} 50%{opacity:.55}}
+  .send-btn{background:var(--accent); color:#fff; border:none; border-radius:999px; padding:0 20px; font-weight:700; cursor:pointer; font-size:13.5px}
+  .send-btn:hover{filter:brightness(1.08)}
+
+  .typing-dots span{display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--sub); margin-right:3px; animation:blink 1.2s infinite}
+  .typing-dots span:nth-child(2){animation-delay:.2s}
+  .typing-dots span:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,80%,100%{opacity:.25} 40%{opacity:1}}
+
+  .disclaimer{font-size:11px; color:var(--sub); text-align:center; margin-top:12px; line-height:1.5}
+  footer{text-align:center; color:var(--sub); font-size:12px; margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topnav">
+    <a class="nav-link" href="/">🛡️ 안심 QR 렌즈 (사전 방어)</a>
+    <a class="nav-link active" href="/advisor">🧭 사후 대처 도우미</a>
+  </div>
+  <header>
+    <h1>🧭 사후 대처 도우미</h1>
+    <p>피해가 이미 발생했다면 — 편하게 대화하듯 말씀해주세요</p>
+  </header>
+
+  <div class="chat-shell">
+    <div class="chat-topbar">
+      <span class="title">💬 세이프가드 상담</span>
+      <div style="display:flex; gap:8px; align-items:center">
+        <span class="urgency-pill" id="urgencyPill">대화를 시작해보세요</span>
+        <button class="icon-btn" id="resetBtn" onclick="resetChat()" title="대화 처음부터 다시 시작"
+                style="width:32px; height:32px; min-width:32px; font-size:14px">↺</button>
+      </div>
+    </div>
+    <div class="starter-row" id="starterRow"></div>
+    <div class="chat-log" id="chatLog"></div>
+    <div class="chat-inputbar">
+      <button class="icon-btn" id="micBtn" onclick="toggleVoice()" title="음성으로 말하기">🎤</button>
+      <input id="msgInput" placeholder="상황을 편하게 말씀해주세요..." autocomplete="off"
+             onkeydown="if(event.key==='Enter') sendCurrentInput()">
+      <button class="send-btn" onclick="sendCurrentInput()">보내기</button>
+    </div>
+  </div>
+
+  <div class="disclaimer" id="disclaimerLine">본 안내는 참고용이며 최종 판단은 금융회사·금융감독원·수사기관의 심사에 따릅니다.</div>
+  <footer>KB 세이프가드 · complaint_advisor.ChatSession — 자율 행동 없이 안내만 제공하는 상담 어시스턴트</footer>
+</div>
+
+<script>
+function getSessionId(){
+  const KEY = "kb_safeguard_session_id";
+  let id = sessionStorage.getItem(KEY);
+  if(!id){
+    id = (crypto.randomUUID ? crypto.randomUUID() : (Date.now() + "-" + Math.random().toString(16).slice(2)));
+    sessionStorage.setItem(KEY, id);
+  }
+  return id;
+}
+let sessionId = getSessionId();
+
+const STARTERS = [
+  {emoji:"🅿️", label:"큐싱, 방금 송금", text:"주차장에 붙은 QR코드 찍었더니 앱이 깔리고 방금 320만원이 빠져나갔어요"},
+  {emoji:"☎️", label:"보이스피싱(기관사칭)", text:"검찰이라면서 제 계좌가 범죄에 연루됐다고 안전계좌로 옮기라고 해서 송금했습니다"},
+  {emoji:"🪪", label:"명의도용", text:"제가 만들지도 않은 계좌가 제 명의로 개설돼 있었습니다"},
+  {emoji:"📉", label:"불완전판매", text:"원금보장 된다고 해서 펀드 가입했는데 손실이 났고 설명은 제대로 못 들었어요"},
+];
+
+const QUICK_REPLIES = [
+  {label:"📄 필요서류", text:"서류는 뭐가 필요해요?"},
+  {label:"📝 신청서 초안", text:"신청서 초안 보여줘"},
+  {label:"☎️ 연락처", text:"연락처 알려줘"},
+  {label:"➡️ 다음 조치", text:"그다음엔 뭐해야 돼요?"},
+  {label:"⚖️ 근거 법령", text:"이건 무슨 법에 근거한 거예요?"},
+];
+
+const URGENCY_LABEL = {CRITICAL:"🚨 긴급 — 지금 조치하세요", HIGH:"⚠️ 주의 필요", NORMAL:"🛡️ 안내 진행 중"};
+const GT_STRIP_LABEL = {CRITICAL:"🚨 긴급", HIGH:"⚠️ 주의", NORMAL:"🛡️ 안내"};
+
+function escapeHtml(s){
+  return (s || "").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+}
+function nl2br(s){
+  return escapeHtml(s).replace(/\n/g, "<br>");
+}
+
+function renderStarters(){
+  document.getElementById("starterRow").innerHTML = STARTERS.map((s,i) =>
+    `<button class="starter-chip" onclick="sendMessage(STARTERS[${i}].text)">${s.emoji} ${s.label}</button>`
+  ).join("");
+}
+
+function appendBubble(role, innerHtml){
+  const log = document.getElementById("chatLog");
+  const div = document.createElement("div");
+  div.className = "msg " + role;
+  div.innerHTML = innerHtml;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+  return div;
+}
+
+function quickReplyHtml(){
+  return `<div class="quick-replies">` +
+    QUICK_REPLIES.map((q,i) => `<button class="quick-chip" onclick="sendMessage(QUICK_REPLIES[${i}].text)">${q.label}</button>`).join("") +
+    `</div>`;
+}
+
+function renderAssistantContent(turn){
+  let html = `<div class="msg-text">${nl2br(turn.reply_text)}</div>`;
+
+  if(turn.render === "case_summary" && turn.data){
+    const strip = GT_STRIP_LABEL[turn.data.urgency] || "";
+    html = `<div class="gt-strip ${turn.data.urgency}">${strip}</div>` + html + quickReplyHtml();
+  } else if(turn.render === "draft"){
+    html += `<button class="copy-inline" onclick="copyDraft(this)">초안 복사</button>`;
+  } else if(turn.render === "regulations" && Array.isArray(turn.data)){
+    html += turn.data.map(r => `<div class="citation-block"><div class="law">${r.law} ${r.article_no}(${r.title})</div>${escapeHtml(r.text)}</div>`).join("");
+  }
+  return html;
+}
+
+async function sendMessage(text){
+  text = (text || "").trim();
+  if(!text) return;
+  document.getElementById("msgInput").value = "";
+  appendBubble("user", `<div class="msg-text">${escapeHtml(text)}</div>`);
+
+  const loadingEl = appendBubble("assistant",
+    `<span class="typing-dots"><span></span><span></span><span></span></span>`);
+
+  let turn;
+  try{
+    const res = await fetch("/api/chat", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({session_id: sessionId, message: text}),
+    });
+    turn = await res.json();
+    if(turn.error){ loadingEl.innerHTML = `<div class="msg-text">오류: ${escapeHtml(turn.error)}</div>`; return; }
+  }catch(e){
+    loadingEl.innerHTML = `<div class="msg-text">요청 실패: ${escapeHtml(String(e))}</div>`;
+    return;
+  }
+
+  loadingEl.innerHTML = renderAssistantContent(turn);
+  loadingEl.dataset.rawText = turn.reply_text;
+  document.getElementById("chatLog").scrollTop = document.getElementById("chatLog").scrollHeight;
+
+  if(turn.render === "case_summary" && turn.data && turn.data.urgency){
+    updateUrgencyPill(turn.data.urgency);
+  }
+  if(turn.polishable){
+    polishBubble(loadingEl);
+  }
+}
+
+function updateUrgencyPill(urgency){
+  const pill = document.getElementById("urgencyPill");
+  pill.className = "urgency-pill " + urgency;
+  pill.textContent = URGENCY_LABEL[urgency] || urgency;
+}
+
+async function polishBubble(bubbleEl){
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  meta.innerHTML = `<span class="typing-dots"><span></span><span></span><span></span></span> 문장 다듬는 중...`;
+  bubbleEl.appendChild(meta);
+  try{
+    const res = await fetch("/api/chat/polish", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({session_id: sessionId}),
+    });
+    const polished = await res.json();
+    if(polished && polished.text){
+      const textDiv = bubbleEl.querySelector(".msg-text");
+      if(textDiv) textDiv.innerHTML = nl2br(polished.text);
+      bubbleEl.dataset.rawText = polished.text;
+      meta.textContent = `✓ ${polished.model} · ${polished.elapsed_ms}ms`;
+    } else {
+      meta.remove();
+    }
+  }catch(e){
+    meta.remove();
+  }
+}
+
+function copyDraft(btn){
+  const bubble = btn.closest(".msg");
+  const raw = bubble.dataset.rawText || bubble.querySelector(".msg-text").textContent;
+  navigator.clipboard.writeText(raw).then(() => {
+    const old = btn.textContent;
+    btn.textContent = "복사됨 ✓";
+    setTimeout(() => { btn.textContent = old; }, 1500);
+  });
+}
+
+function sendCurrentInput(){
+  sendMessage(document.getElementById("msgInput").value);
+}
+
+async function resetChat(){
+  // 서버 세션도 함께 정리한다 — 안 해도 새 session_id를 쓰면 그만이지만,
+  // 데모를 오래 켜두면 _CHAT_SESSIONS_MAX(500)에 쌓이는 유령 세션을 줄여둔다.
+  try{
+    await fetch("/api/chat/reset", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({session_id: sessionId}),
+    });
+  }catch(e){ /* 초기화는 로컬만으로도 충분하니 실패해도 무시 */ }
+
+  sessionStorage.removeItem("kb_safeguard_session_id");
+  sessionId = getSessionId();
+
+  document.getElementById("chatLog").innerHTML = "";
+  document.getElementById("msgInput").value = "";
+  const pill = document.getElementById("urgencyPill");
+  pill.className = "urgency-pill";
+  pill.textContent = "대화를 시작해보세요";
+
+  appendBubble("assistant", `<div class="msg-text">대화를 처음부터 다시 시작할게요. 어떤 일이 있으셨는지 편하게 말씀해주세요.</div>`);
+}
+
+/* ---- 음성 입력 — Web Speech API 어댑터 (교체 가능한 구조) ---- */
+let voiceProvider = null;
+let voiceActive = false;
+
+function makeWebSpeechProvider(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR) return null;
+  const rec = new SR();
+  rec.lang = "ko-KR";
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  return {
+    start(onResult, onError){
+      rec.onresult = (e) => onResult(e.results[0][0].transcript);
+      rec.onerror = (e) => onError(e.error);
+      rec.onend = () => setMicState(false);
+      rec.start();
+    },
+    stop(){ rec.stop(); },
+  };
+}
+
+function toggleVoice(){
+  if(voiceActive){ voiceProvider && voiceProvider.stop(); setMicState(false); return; }
+  voiceProvider = makeWebSpeechProvider();
+  if(!voiceProvider){
+    alert("이 브라우저는 음성인식을 지원하지 않습니다. 텍스트로 입력해주세요.\n(Chrome 계열 브라우저를 권장합니다)");
+    return;
+  }
+  setMicState(true);
+  voiceProvider.start(
+    (text) => { sendMessage(text); },
+    (err) => { alert("음성인식 오류: " + err); setMicState(false); },
+  );
+}
+
+function setMicState(active){
+  voiceActive = active;
+  const btn = document.getElementById("micBtn");
+  btn.classList.toggle("recording", active);
+  btn.textContent = active ? "⏺" : "🎤";
+}
+
+/* ---- QR 모듈에서 인계된 경우 자동 시작 ---- */
+function applyHandoff(){
+  const qs = new URLSearchParams(window.location.search);
+  const text = qs.get("text");
+  if(text) sendMessage(text);
+}
+
+renderStarters();
+appendBubble("assistant", `<div class="msg-text">안녕하세요, KB 세이프가드 상담 도우미입니다. 어떤 일이 있으셨는지 편하게 말씀해주세요 — 위 상황과 비슷하면 버튼을 눌러도 됩니다.</div>`);
+applyHandoff();
+</script>
+</body>
+</html>
