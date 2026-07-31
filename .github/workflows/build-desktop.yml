@@ -1,0 +1,102 @@
+# KB 세이프가드 — Desktop App 자동 빌드
+#
+# GitHub에 릴리스 태그(v1.0.0 등)를 푸시하면 자동으로:
+#   1. Windows .exe 를 빌드
+#   2. GitHub Releases에 업로드
+#
+# 심사위원은 Releases 페이지에서 .exe만 다운로드하면 끝.
+#
+# 수동 트리거: Actions 탭 → "Build Desktop App" → Run workflow
+
+name: Build Desktop App
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:     # 수동 실행 가능
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true      # ko_embed.onnx가 LFS에 있을 경우 대비
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements-desktop.txt
+          pip install pyinstaller
+
+      - name: Build .exe
+        run: pyinstaller kb_safeguard.spec
+
+      - name: Verify build
+        run: |
+          dir dist\
+          echo "Build size:"
+          powershell -Command "(Get-Item 'dist\KB세이프가드.exe').Length / 1MB"
+          echo "MB"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KB세이프가드-windows
+          path: dist/KB세이프가드.exe
+          retention-days: 30
+
+      - name: Upload to Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/KB세이프가드.exe
+          generate_release_notes: true
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements-desktop.txt
+          pip install pyinstaller
+
+      - name: Build macOS binary
+        run: pyinstaller kb_safeguard.spec
+
+      - name: Create .zip for macOS
+        run: |
+          cd dist
+          zip -r "KB세이프가드-macOS.zip" "KB세이프가드"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KB세이프가드-macos
+          path: dist/KB세이프가드-macOS.zip
+          retention-days: 30
+
+      - name: Upload to Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/KB세이프가드-macOS.zip
+          generate_release_notes: true

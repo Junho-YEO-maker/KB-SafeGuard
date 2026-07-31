@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>안심 QR 렌즈 — Safe QR Lens</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#121a2b; --panel2:#182338; --line:#26324a;
+    --text:#eef2fb; --sub:#8fa0c2; --accent:#4f7cff;
+    --green:#22c55e; --red:#ef4444; --orange:#f59e0b; --yellow:#eab308;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Pretendard,sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%, #16213a 0%, var(--bg) 60%);
+    color:var(--text); min-height:100vh; padding:32px 16px 64px;
+  }
+  .wrap{max-width:1080px; margin:0 auto}
+  header{text-align:center; margin-bottom:28px}
+  header h1{font-size:28px; margin:0 0 6px; letter-spacing:-0.02em}
+  header p{color:var(--sub); margin:0; font-size:15px}
+  .layout{display:grid; grid-template-columns:340px 1fr; gap:24px}
+  @media (max-width:860px){ .layout{grid-template-columns:1fr} }
+
+  /* 폰 목업 */
+  .phone{
+    background:linear-gradient(180deg,#0e1730,#0a1122); border:1px solid var(--line);
+    border-radius:36px; padding:14px; box-shadow:0 20px 60px rgba(0,0,0,.45);
+  }
+  .phone-screen{
+    background:#050a16; border-radius:24px; min-height:560px; position:relative; overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .phone-notch{height:22px; display:flex; align-items:center; justify-content:center}
+  .phone-notch::before{content:""; width:90px; height:8px; background:#000; border-radius:8px}
+  .scan-area{
+    flex:1; margin:10px 14px; border-radius:18px; background:#0a1428; border:1px solid var(--line);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative;
+    transition:box-shadow .25s, border-color .25s; padding:18px; text-align:center;
+  }
+  .scan-icon{font-size:56px; line-height:1}
+  .scan-hint{color:var(--sub); font-size:13px; margin-top:10px}
+  #camVideo{
+    display:none; position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; border-radius:18px;
+  }
+  .cam-reticle{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:62%; aspect-ratio:1; border:3px solid #fff9; border-radius:16px;
+    box-shadow:0 0 0 999px rgba(0,0,0,.28);
+  }
+  .cam-reticle::after{
+    content:""; position:absolute; left:0; right:0; top:0; height:2px; background:var(--green);
+    box-shadow:0 0 8px var(--green); animation:cam-scanline 1.6s ease-in-out infinite;
+  }
+  @keyframes cam-scanline{
+    0%,100%{top:2%} 50%{top:96%}
+  }
+  #idleContent{display:flex; flex-direction:column; align-items:center; justify-content:center}
+  .elapsed-badge{
+    position:absolute; top:10px; right:10px; font-size:11px; background:#0006; border:1px solid var(--line);
+    padding:4px 8px; border-radius:999px; color:var(--sub);
+  }
+  .verdict-badge{
+    position:absolute; top:10px; left:10px; font-size:11px; padding:4px 8px; border-radius:999px;
+    border:1px solid var(--line); color:var(--sub); background:#0006;
+  }
+  .scan-area.SAFE{box-shadow:inset 0 0 0 3px var(--green)}
+  .scan-area.BLOCK{box-shadow:inset 0 0 0 4px var(--red); animation:pulse-red 1.1s ease-in-out infinite}
+  .scan-area.WARN{box-shadow:inset 0 0 0 3px var(--orange)}
+  .scan-area.ABSTAIN{box-shadow:inset 0 0 0 3px var(--yellow)}
+  @keyframes pulse-red{
+    0%,100%{box-shadow:inset 0 0 0 4px var(--red)}
+    50%{box-shadow:inset 0 0 0 8px #ef444488}
+  }
+  .headline{font-weight:700; font-size:16px; margin-top:12px}
+  .body-text{color:var(--sub); font-size:13px; margin-top:6px; line-height:1.5}
+  .phone-actions{padding:12px 14px 16px; display:flex; flex-direction:column; gap:8px}
+  .btn{
+    border:none; border-radius:12px; padding:11px 14px; font-size:14px; font-weight:600; cursor:pointer;
+    transition:transform .08s, filter .15s;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--accent); color:#fff}
+  .btn-ghost{background:#182338; color:var(--text); border:1px solid var(--line)}
+  .btn-danger{background:var(--red); color:#fff}
+  .btn:hover{filter:brightness(1.08)}
+
+  /* 우측 패널 */
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:16px}
+  .panel h2{margin:0 0 12px; font-size:15px; color:var(--sub); font-weight:600; letter-spacing:.02em; text-transform:uppercase}
+  .scenarios{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .scenario-btn{
+    text-align:left; background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:12px;
+    color:var(--text); cursor:pointer; font-size:13px; line-height:1.4;
+  }
+  .scenario-btn:hover{border-color:var(--accent)}
+  .scenario-btn b{display:block; font-size:14px; margin-bottom:2px}
+  .scenario-btn span{color:var(--sub); font-size:12px}
+  .manual-row{display:flex; gap:8px; margin-top:12px}
+  .manual-row input{
+    flex:1; background:#0a1428; border:1px solid var(--line); border-radius:10px; padding:10px 12px;
+    color:var(--text); font-size:13px;
+  }
+  .manual-row input:focus{outline:2px solid var(--accent)}
+
+  .kv{display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px dashed var(--line); font-size:13px}
+  .kv:last-child{border-bottom:none}
+  .kv .k{color:var(--sub)}
+  .pill{display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700}
+  .pill.SAFE{background:#22c55e22; color:var(--green)}
+  .pill.BLOCK{background:#ef444422; color:var(--red)}
+  .pill.WARN{background:#f59e0b22; color:var(--orange)}
+  .pill.ABSTAIN{background:#eab30822; color:var(--yellow)}
+
+  .reasons{margin:0; padding-left:18px; font-size:13px; color:var(--text)}
+  .reasons li{margin-bottom:4px}
+  .heads{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+  .head-chip{background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:12px}
+  .head-chip b{color:var(--accent)}
+  .muted{color:var(--sub); font-size:12px}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .stat{background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:12px}
+  .stat .n{font-size:20px; font-weight:800}
+  .stat .l{font-size:11px; color:var(--sub); margin-top:2px}
+  footer{text-align:center; color:var(--sub); font-size:12px; margin-top:24px}
+  .empty{color:var(--sub); font-size:13px; text-align:center; padding:20px 0}
+  .topnav{display:flex; gap:8px; justify-content:center; margin-bottom:18px}
+  .nav-link{color:var(--sub); text-decoration:none; padding:8px 16px; border-radius:999px; border:1px solid var(--line); font-size:13px; font-weight:600}
+  .nav-link.active{background:var(--accent); color:#fff; border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topnav">
+    <a class="nav-link active" href="/">🛡️ 안심 QR 렌즈 (사전 방어)</a>
+    <a class="nav-link" href="/advisor">🧭 사후 대처 도우미</a>
+  </div>
+  <header>
+    <h1>🛡️ 안심 QR 렌즈 <span style="color:var(--sub); font-weight:400; font-size:16px">Safe QR Lens</span></h1>
+    <p>찍는 순간, 이미 안전하다 — 은행 앱 QR 결제를 위한 Zero-Friction 금융 보안 에이전트</p>
+  </header>
+
+  <div class="layout">
+    <!-- 폰 목업 -->
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="phone-notch"></div>
+        <div class="scan-area" id="scanArea">
+          <div class="verdict-badge" id="verdictBadge">대기 중</div>
+          <div class="elapsed-badge" id="elapsedBadge">-- ms</div>
+          <video id="camVideo" playsinline autoplay muted></video>
+          <canvas id="camCanvas" style="display:none"></canvas>
+          <div class="cam-reticle" id="camReticle" style="display:none"></div>
+          <div id="idleContent">
+            <div class="scan-icon" id="scanIcon">📷</div>
+            <div class="headline" id="headline">시나리오를 선택하거나 카메라로 QR을 스캔하세요</div>
+            <div class="body-text" id="bodyText">QR 결제를 스캔하는 순간 백그라운드에서 AI가 즉시 판별합니다.</div>
+          </div>
+        </div>
+        <div class="phone-actions" id="phoneActions">
+          <button class="btn btn-primary" onclick="startCamera()">📷 카메라로 QR 스캔</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 우측: 시나리오 + 결과 상세 + 기술 신뢰도 -->
+    <div>
+      <div class="panel">
+        <h2>시나리오로 체험하기</h2>
+        <div class="scenarios" id="scenarioGrid"></div>
+        <div class="manual-row">
+          <input id="manualUrl" placeholder="직접 URL 입력 (예: http://kbstar-pay.com)" />
+          <button class="btn btn-primary" onclick="scanManual()">스캔</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>판정 상세</h2>
+        <div id="detailBox"><div class="empty">아직 스캔 결과가 없습니다</div></div>
+      </div>
+
+      <div class="panel">
+        <h2>기술 신뢰도</h2>
+        <div id="statsBox"><div class="empty">불러오는 중...</div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>KB 금융안심 에이전트 프로토타입 · safe_qr_lens.check() 단일 진입점으로 상위 에이전트에 통합 가능</footer>
+</div>
+
+<script src="/static/jsQR.js"></script>
+<script>
+const SCENARIOS = [
+  {emoji:"🛴", title:"킥보드 QR (정상)", desc:"화이트리스트 등록 가맹점", url:"https://kickgo-pay.kbstar.com/scan/A102", lat:null, lng:null},
+  {emoji:"🅿️", title:"주차요금 QR (가짜)", desc:"콤보스쿼팅 + 신고이력 근처", url:"http://parking-seoul-pay.xyz/fee", lat:37.5599, lng:126.9368},
+  {emoji:"🏦", title:"우리은행 위조", desc:"호모글리프(w00ribank.com)", url:"http://w00ribank.com/login/verify", lat:null, lng:null},
+  {emoji:"🍽️", title:"식당 테이블 QR", desc:"가맹점 DB 미등록 해외 서버", url:"http://45.13.201.88/order?table=12", lat:null, lng:null},
+];
+
+const VERDICT_META = {
+  SAFE:   {icon:"✅", color:"var(--green)"},
+  BLOCK:  {icon:"⚠️", color:"var(--red)"},
+  WARN:   {icon:"⚠️", color:"var(--orange)"},
+  ABSTAIN:{icon:"🔍", color:"var(--yellow)"},
+};
+
+let lastResult = null;
+
+function renderScenarios(){
+  const grid = document.getElementById("scenarioGrid");
+  grid.innerHTML = SCENARIOS.map((s,i) => `
+    <button class="scenario-btn" onclick="runScenario(${i})">
+      <b>${s.emoji} ${s.title}</b>
+      <span>${s.desc}</span>
+    </button>`).join("");
+}
+
+function runScenario(i){
+  const s = SCENARIOS[i];
+  document.getElementById("manualUrl").value = s.url;
+  scan(s.url, s.lat, s.lng);
+}
+
+function scanManual(){
+  const url = document.getElementById("manualUrl").value.trim();
+  if(!url) return;
+  scan(url, null, null);
+}
+
+/* ---- 카메라 QR 스캔 (jsQR, 로컬 번들 — 외부 CDN 없음) ---- */
+let cameraStream = null;
+let cameraRAF = null;
+
+async function startCamera(){
+  if(typeof jsQR === "undefined"){
+    alert("QR 디코더(jsQR)를 불러오지 못했습니다.");
+    return;
+  }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    alert("이 브라우저는 카메라 접근을 지원하지 않습니다. HTTPS 접속인지 확인해주세요.");
+    return;
+  }
+  try {
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    const videoDevices = devices.filter(d => d.kind === 'videoinput');
+    
+    // 가상 카메라 필터링 (Mirametrix, OBS, Virtual 등)
+    const realCameras = videoDevices.filter(d => {
+        const label = d.label.toLowerCase();
+        return !label.includes('virtual') && !label.includes('mirametrix') && !label.includes('obs');
+    });
+    
+    let videoConstraints = { facingMode: { ideal: "user" } };
+    if (realCameras.length > 0) {
+        videoConstraints = { deviceId: { exact: realCameras[0].deviceId } };
+    } else if (videoDevices.length > 0) {
+        videoConstraints = { deviceId: { exact: videoDevices[0].deviceId } };
+    }
+
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: videoConstraints, 
+      audio: false,
+    });
+  } catch(e) {
+    alert("카메라를 사용할 수 없습니다: " + e.message);
+    return;
+  }
+  const video = document.getElementById("camVideo");
+  video.srcObject = cameraStream;
+  video.style.display = "block";
+  document.getElementById("camReticle").style.display = "block";
+  document.getElementById("idleContent").style.display = "none";
+  document.getElementById("scanArea").className = "scan-area";
+  
+  const track = cameraStream.getVideoTracks()[0];
+  const camName = track ? track.label : "알 수 없는 카메라";
+  document.getElementById("verdictBadge").textContent = "사용 중: " + camName;
+  
+  document.getElementById("elapsedBadge").textContent = "";
+  document.getElementById("phoneActions").innerHTML =
+    `<button class="btn btn-ghost" onclick="stopCamera()">취소</button>`;
+  
+  await video.play().catch(e => alert("비디오 재생 오류: " + e));
+  cameraRAF = requestAnimationFrame(scanFrame);
+}
+
+function stopCamera(){
+  if(cameraRAF){ cancelAnimationFrame(cameraRAF); cameraRAF = null; }
+  if(cameraStream){
+    cameraStream.getTracks().forEach(t => t.stop());
+    cameraStream = null;
+  }
+  document.getElementById("camVideo").style.display = "none";
+  document.getElementById("camReticle").style.display = "none";
+  document.getElementById("idleContent").style.display = "flex";
+}
+
+function scanFrame(){
+  const video = document.getElementById("camVideo");
+  const canvas = document.getElementById("camCanvas");
+  if(video.readyState === video.HAVE_ENOUGH_DATA){
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const code = jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: "attemptBoth" });
+    if(code && code.data){
+      stopCamera();
+      scanWithGeolocation(code.data);
+      return;
+    }
+  }
+  cameraRAF = requestAnimationFrame(scanFrame);
+}
+
+function scanWithGeolocation(url){
+  document.getElementById("manualUrl").value = url;
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(
+      pos => scan(url, pos.coords.latitude, pos.coords.longitude),
+      () => scan(url, null, null),
+      { timeout: 2500 },
+    );
+  } else {
+    scan(url, null, null);
+  }
+}
+
+async function scan(url, lat, lng){
+  stopCamera();
+  setLoadingState();
+  const t0 = performance.now();
+  try{
+    const res = await fetch("/api/scan", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({url, lat, lng, deep:true}),
+    });
+    const data = await res.json();
+    const clientMs = (performance.now() - t0).toFixed(1);
+    if(data.error){ setErrorState(data.error); return; }
+    lastResult = data;
+    renderResult(data, clientMs);
+  }catch(e){
+    setErrorState(String(e));
+  }
+}
+
+function setLoadingState(){
+  const area = document.getElementById("scanArea");
+  area.className = "scan-area";
+  document.getElementById("scanIcon").textContent = "🔎";
+  document.getElementById("headline").textContent = "스캔 중...";
+  document.getElementById("bodyText").textContent = "";
+  document.getElementById("verdictBadge").textContent = "검사 중";
+  document.getElementById("elapsedBadge").textContent = "-- ms";
+}
+
+function setErrorState(msg){
+  document.getElementById("headline").textContent = "오류";
+  document.getElementById("bodyText").textContent = msg;
+}
+
+function renderResult(data, clientMs){
+  const area = document.getElementById("scanArea");
+  const ui = data.ui || {};
+  const verdict = data.verdict || "SAFE";
+  area.className = "scan-area " + verdict;
+  document.getElementById("scanIcon").textContent = ui.icon || "❔";
+  document.getElementById("headline").textContent = ui.headline || verdict;
+  document.getElementById("bodyText").textContent = ui.body || "";
+  document.getElementById("verdictBadge").textContent = verdict;
+  document.getElementById("elapsedBadge").textContent = `서버 ${data.elapsed_ms}ms · 왕복 ${clientMs}ms`;
+
+  // 액션 버튼 — 카메라 재스캔 버튼은 항상 먼저 노출
+  const actionsBox = document.getElementById("phoneActions");
+  actionsBox.innerHTML = `<button class="btn btn-ghost" onclick="startCamera()">📷 카메라로 다시 스캔</button>`;
+  (ui.actions || []).forEach(a => {
+    const btn = document.createElement("button");
+    btn.className = "btn " + (a.type === "redirect" ? "btn-primary" : a.type === "report" ? "btn-danger" : "btn-ghost");
+    btn.textContent = a.label;
+    if(a.type === "redirect"){
+      btn.onclick = () => alert("정상 페이지로 이동합니다: " + a.url);
+    } else if(a.type === "report"){
+      btn.onclick = () => submitReport(data);
+    } else if(a.type === "handoff"){
+      // 모듈 간 인계 — QR 차단이 항상 제때였던 건 아니다. 판정 로직 없이 그대로 넘긴다.
+      btn.onclick = () => {
+        const qs = new URLSearchParams({
+          text: `QR 코드(${data.hostname || data.url})를 스캔한 뒤 피해를 입은 것 같습니다.`,
+          transferred: "true",
+        });
+        window.location.href = a.url + "?" + qs.toString();
+      };
+    } else {
+      btn.onclick = () => alert("사용자가 위험을 감수하고 진행을 선택했습니다 (데모).");
+    }
+    actionsBox.appendChild(btn);
+  });
+
+  renderDetail(data);
+}
+
+async function submitReport(data){
+  const place = prompt("이 위치를 어떻게 부를까요? (예: OO역 앞 킥보드 거치대)", "현재 위치");
+  if(place === null) return;
+  const lat = data.nearby_reports && data.nearby_reports[0] ? data.nearby_reports[0].lat : 37.5665;
+  const lng = data.nearby_reports && data.nearby_reports[0] ? data.nearby_reports[0].lng : 126.9780;
+  const res = await fetch("/api/report", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({url:data.url, lat, lng, place}),
+  });
+  const out = await res.json();
+  if(out.ok){
+    alert("신고가 접수되었습니다. 반경 50m 내 다른 사용자에게 경고가 표시됩니다.");
+  }
+}
+
+function renderDetail(data){
+  const box = document.getElementById("detailBox");
+  const rows = [];
+  rows.push(`<div class="kv"><span class="k">판정</span><span class="pill ${data.verdict}">${data.verdict}</span></div>`);
+  rows.push(`<div class="kv"><span class="k">위험도(risk_score)</span><span>${(data.risk_score*100).toFixed(1)}%</span></div>`);
+  rows.push(`<div class="kv"><span class="k">판정 계층(Tier)</span><span>${data.tier}</span></div>`);
+  if(data.conformal_p !== null && data.conformal_p !== undefined){
+    rows.push(`<div class="kv"><span class="k">컨포멀 p (신뢰도 백분위)</span><span>${(data.conformal_p*100).toFixed(1)}%</span></div>`);
+  }
+  rows.push(`<div class="kv"><span class="k">호스트</span><span>${data.hostname || "-"}</span></div>`);
+
+  let html = rows.join("");
+
+  if(data.reasons && data.reasons.length){
+    html += `<div style="margin-top:12px"><div class="muted" style="margin-bottom:6px">판정 근거</div>
+      <ul class="reasons">${data.reasons.map(r=>`<li>${r}</li>`).join("")}</ul></div>`;
+  }
+
+  if(data.evidence && data.evidence.head_scores && Object.keys(data.evidence.head_scores).length){
+    html += `<div style="margin-top:10px"><div class="muted" style="margin-bottom:6px">앙상블 head별 점수 (${data.evidence.fusion || "-"})</div>
+      <div class="heads">${Object.entries(data.evidence.head_scores).map(([k,v])=>`<div class="head-chip">${k} <b>${(v*100).toFixed(1)}%</b></div>`).join("")}</div></div>`;
+  }
+
+  if(data.typosquat){
+    html += `<div style="margin-top:10px"><div class="muted">브랜드 위조 판정</div>
+      <div style="font-size:13px; margin-top:4px">${data.typosquat.brand}(${data.typosquat.official}) — ${data.typosquat.kind}<br/>
+      → 안내 URL: <a href="#" style="color:var(--accent)">${data.typosquat.suggested_url}</a></div></div>`;
+  }
+
+  if(data.nearby_reports && data.nearby_reports.length){
+    html += `<div style="margin-top:10px"><div class="muted" style="margin-bottom:6px">반경 50m 내 큐싱 신고</div>` +
+      data.nearby_reports.map(r=>`<div class="kv"><span class="k">${r.place}</span><span>${r.distance_m}m · 신고 ${r.report_count}건</span></div>`).join("") +
+      `</div>`;
+  }
+
+  if(data.tier2){
+    html += `<div style="margin-top:10px"><div class="muted">Tier2 심층검증</div>
+      <div style="font-size:13px; margin-top:4px">DNS 해석: ${data.tier2.dns_resolvable ? "가능" : "불가"} (${data.tier2.lookup_ms}ms)<br/>
+      <span class="muted">${data.tier2.note}</span></div></div>`;
+  }
+
+  box.innerHTML = html;
+}
+
+async function loadStats(){
+  try{
+    const res = await fetch("/api/stats");
+    const data = await res.json();
+    const box = document.getElementById("statsBox");
+    const meta = data.meta || {};
+    const heads = data.heads_loaded || {};
+    let html = `<div class="grid2">
+      <div class="stat"><div class="n">${meta.trained_mode || "-"}</div><div class="l">학습 모드</div></div>
+      <div class="stat"><div class="n">${meta.time_based_split ? "TESSERACT" : "무작위"}</div><div class="l">평가 분할 방식</div></div>
+      <div class="stat"><div class="n">${(meta.calib_tpr_at_block*100 || 0).toFixed(1)}%</div><div class="l">TPR @ threshold_block</div></div>
+      <div class="stat"><div class="n">${(meta.calib_fpr_at_block*100 || 0).toFixed(3)}%</div><div class="l">FPR @ threshold_block</div></div>
+    </div>
+    <div style="margin-top:10px" class="heads">
+      ${Object.entries(heads).map(([k,v])=>`<div class="head-chip">${k}: <b>${v ? "로드됨" : "미탑재"}</b></div>`).join("")}
+    </div>`;
+    if(data.report_md){
+      html += `<details style="margin-top:12px"><summary class="muted" style="cursor:pointer">전체 평가 리포트 보기 (evaluate.py 산출)</summary>
+        <pre style="white-space:pre-wrap; font-size:12px; color:var(--sub); margin-top:8px; max-height:360px; overflow:auto">${escapeHtml(data.report_md)}</pre></details>`;
+    }
+    box.innerHTML = html;
+  }catch(e){
+    document.getElementById("statsBox").innerHTML = `<div class="empty">통계를 불러오지 못했습니다</div>`;
+  }
+}
+
+function escapeHtml(s){
+  return s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+}
+
+renderScenarios();
+loadStats();
+</script>
+</body>
+</html>
