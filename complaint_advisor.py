@@ -11,7 +11,10 @@ complaint_advisor.py — KB 세이프가드 AI 상담 어시스턴트
   · 사실 추출 (송금여부·금액·경과시간) + 골든타임 긴급도 판정
   · 긴급도순 액션플랜 + 근거조문 인용 + 필요서류 + 신청서 초안
   · LLM 문장 다듬기(선택, OpenRouter) — 로컬 결과가 항상 우선하는 장식 계층
-아직 미구현: 웹 UI · 음성 접수
+
+웹 UI는 `/advisor`(templates/advisor.html) + `/api/chat`으로 제공된다.
+음성 접수는 브라우저 Web Speech API로 동작하며, 서버측 STT(`/api/stt`)는
+어댑터 자리만 만들어둔 미구현 상태다(STT_BACKEND=none이면 501 + 브라우저 사용 안내).
 
 빌드(최초 1회, 임베딩 없어도 서비스는 동작함):
   python3 complaint_advisor.py --build         # ko-sroberta → ONNX int8 export + 조문 임베딩 계산

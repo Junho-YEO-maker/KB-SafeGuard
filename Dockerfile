@@ -21,8 +21,11 @@ RUN pip install --no-cache-dir -r requirements-serve.txt
 
 # 배포에 필요한 파일만 명시적으로 복사한다 — train.py/evaluate.py/data/는 넣지 않는다
 # (넣어도 동작엔 지장 없지만, torch 없는 이 이미지에서 실수로 import되면 바로 깨지므로 아예 제외한다).
-COPY safe_qr_lens.py app.py mock_data.json ./
+# app.py가 complaint_advisor를 import하므로 상담 모듈과 규정 코퍼스도 반드시 함께 넣는다.
+# static/은 QR 카메라 스캔에 쓰는 jsQR.js가 들어 있어 빠지면 데모 화면이 깨진다.
+COPY safe_qr_lens.py complaint_advisor.py app.py mock_data.json kb_regulations.json ./
 COPY templates/ ./templates/
+COPY static/ ./static/
 COPY artifacts/ ./artifacts/
 
 RUN useradd --create-home --uid 10001 appuser \

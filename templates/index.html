@@ -239,33 +239,51 @@ async function startCamera(){
     alert("QR 디코더(jsQR)를 불러오지 못했습니다.");
     return;
   }
+  // navigator.mediaDevices는 secure context(localhost 또는 HTTPS)에서만 정의된다.
+  // IP 주소로 접속하면 여기서 걸리므로, 원인과 대안을 그대로 안내한다.
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-    alert("이 브라우저는 카메라 접근을 지원하지 않습니다. HTTPS 접속인지 확인해주세요.");
+    alert("이 브라우저에서는 카메라를 쓸 수 없습니다.\n\n"
+        + "브라우저는 localhost 또는 HTTPS에서만 카메라를 허용합니다. "
+        + "IP 주소(http://192.168...)로 접속하셨다면 http://localhost:" + (location.port || 80) + " 로 열어주세요.\n\n"
+        + "아래 시나리오 버튼으로는 그대로 시연하실 수 있습니다.");
     return;
   }
-  try {
-    const devices = await navigator.mediaDevices.enumerateDevices();
-    const videoDevices = devices.filter(d => d.kind === 'videoinput');
-    
-    // 가상 카메라 필터링 (Mirametrix, OBS, Virtual 등)
-    const realCameras = videoDevices.filter(d => {
-        const label = d.label.toLowerCase();
-        return !label.includes('virtual') && !label.includes('mirametrix') && !label.includes('obs');
-    });
-    
-    let videoConstraints = { facingMode: { ideal: "user" } };
-    if (realCameras.length > 0) {
-        videoConstraints = { deviceId: { exact: realCameras[0].deviceId } };
-    } else if (videoDevices.length > 0) {
-        videoConstraints = { deviceId: { exact: videoDevices[0].deviceId } };
-    }
 
+  const VIRTUAL = ['virtual', 'mirametrix', 'obs', 'snap camera', 'droidcam'];
+  const isVirtual = (label) => VIRTUAL.some(v => (label || "").toLowerCase().includes(v));
+
+  try {
+    // 1) 권한부터 받는다. 권한 이전의 enumerateDevices()는 deviceId·label을 빈 문자열로
+    //    돌려주므로, 그 값으로 deviceId:{exact:""} 제약을 걸면 OverconstrainedError로 실패한다.
+    //    (이 순서를 뒤집는 것이 카메라가 열리지 않던 원인이었다.)
     cameraStream = await navigator.mediaDevices.getUserMedia({
-      video: videoConstraints, 
+      video: { facingMode: { ideal: "environment" } },  // 모바일은 후면 카메라가 QR 스캔에 유리
       audio: false,
     });
+
+    // 2) 권한을 받은 뒤에야 label이 채워진다. 자동 선택된 것이 가상 카메라면 실제 카메라로 교체.
+    const current = cameraStream.getVideoTracks()[0];
+    if (current && isVirtual(current.label)) {
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const real = devices.filter(d => d.kind === 'videoinput' && d.deviceId && !isVirtual(d.label));
+      if (real.length > 0) {
+        cameraStream.getTracks().forEach(t => t.stop());
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { deviceId: { exact: real[0].deviceId } },
+          audio: false,
+        });
+      }
+    }
   } catch(e) {
-    alert("카메라를 사용할 수 없습니다: " + e.message);
+    const guide = {
+      NotAllowedError:      "카메라 권한이 거부되었습니다. 주소창 왼쪽 자물쇠 아이콘 → 카메라 → '허용'으로 바꾼 뒤 다시 시도해주세요.",
+      NotFoundError:        "연결된 카메라를 찾지 못했습니다.",
+      NotReadableError:     "다른 앱(Zoom·Teams·카메라 앱 등)이 카메라를 점유하고 있습니다. 해당 앱을 종료한 뒤 다시 시도해주세요.",
+      OverconstrainedError: "요청한 카메라를 열 수 없습니다.",
+      SecurityError:        "보안 정책으로 카메라가 차단되었습니다. localhost 또는 HTTPS로 접속해주세요.",
+    }[e.name] || e.message;
+    alert("카메라를 사용할 수 없습니다.\n\n" + guide + "\n\n(" + e.name + ")\n"
+        + "아래 시나리오 버튼으로는 그대로 시연하실 수 있습니다.");
     return;
   }
   const video = document.getElementById("camVideo");
